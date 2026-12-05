@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebuild the R151F Gearbox in a 105 Series LandCruiser — Step-by-Step Guide</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1c2733; --muted:#6b7a8c; --accent:#0b7a4b; --accent-soft:#e3f4ec; --active:#fff7e0; --active-border:#e6b800; --border:#e3e8ee; --done:#9aa8b5; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .wrap { max-width:760px; margin:0 auto; padding:0 12px 60px; }
+  .video-shell { position:sticky; top:0; z-index:10; background:var(--bg); padding:10px 0 6px; }
+  .video-frame { position:relative; width:100%; padding-top:56.25%; border-radius:12px; overflow:hidden; box-shadow:0 4px 18px rgba(0,0,0,.18); background:#000; }
+  .video-frame iframe, .video-frame #player { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .parts { display:flex; gap:6px; padding:8px 0 2px; }
+  .parts button { flex:1; font:inherit; font-size:.74rem; font-weight:600; padding:6px 4px; border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--muted); cursor:pointer; }
+  .parts button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  header.titleblock { padding:12px 4px 6px; }
+  h1 { font-size:1.25rem; line-height:1.3; }
+  .byline { color:var(--muted); font-size:.85rem; margin-top:4px; }
+  .progress-row { display:flex; align-items:center; gap:10px; padding:10px 4px 14px; }
+  .bar { flex:1; height:8px; background:var(--border); border-radius:4px; overflow:hidden; }
+  .bar > div { height:100%; width:0%; background:var(--accent); border-radius:4px; transition:width .3s; }
+  .progress-label { font-size:.85rem; color:var(--muted); white-space:nowrap; }
+  .reset-btn, .mode-btn { font-size:.78rem; color:var(--muted); background:none; border:1px solid var(--border); border-radius:6px; padding:3px 8px; cursor:pointer; font-weight:600; white-space:nowrap; }
+  .mode-btn.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:14px; }
+  .panel h2 { font-size:.95rem; margin-bottom:8px; }
+  .panel ul { padding-left:20px; font-size:.9rem; } .panel li { margin-bottom:3px; }
+  .panel.warn { background:#fdf1f1; border-color:#f0c9c9; color:#7a2a2a; }
+  .chapter { font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); padding:18px 4px 8px; }
+  .step { display:flex; gap:12px; align-items:flex-start; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:10px; cursor:pointer; transition:background .2s,border-color .2s; touch-action:manipulation; -webkit-user-select:none; user-select:none; }
+  .step:hover { border-color:var(--accent); }
+  .step.playing { background:var(--active); border-color:var(--active-border); }
+  .step.done { opacity:.62; } .step.done .step-title { text-decoration:line-through; color:var(--done); }
+  .tick { flex:none; width:28px; height:28px; margin-top:2px; border:2px solid var(--border); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; color:transparent; background:#fff; transition:all .15s; }
+  .step.done .tick { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .step-body { flex:1; }
+  .step-head { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  .step-num { font-size:.72rem; font-weight:700; letter-spacing:.06em; color:var(--accent); text-transform:uppercase; }
+  .timestamp { font-size:.75rem; font-weight:600; color:var(--accent); background:var(--accent-soft); border-radius:5px; padding:1px 7px; }
+  .step-title { font-weight:600; margin-top:2px; }
+  .step-detail { font-size:.88rem; color:var(--muted); margin-top:4px; }
+  .step-brief { display:none; font-size:.88rem; color:var(--muted); margin-top:4px; padding-left:18px; } .step-brief li { margin-bottom:2px; }
+  body.brief .step-brief { display:block; } body.brief .has-brief .step-detail { display:none; }
+  .step-warn { font-size:.84rem; margin-top:6px; padding:6px 10px; background:#fdf1f1; color:#a33; border-radius:8px; }
+  .step-adapt { font-size:.84rem; margin-top:6px; padding:6px 10px; background:var(--accent-soft); color:var(--accent); border-radius:8px; }
+  .step-manual { font-size:.8rem; margin-top:6px; padding:5px 10px; background:#eef2f7; color:#3b4a5c; border-radius:8px; }
+  .quick-btn { font-size:.72rem; font-weight:700; color:#fff; background:var(--accent); border:none; border-radius:5px; padding:2px 8px; cursor:pointer; }
+  .flag-btn { margin-left:auto; flex:none; background:none; border:none; cursor:pointer; font-size:.9rem; opacity:.35; padding:2px 4px; }
+  .step.flagged { border-color:#d9534f; } .step.flagged .flag-btn { opacity:1; }
+  .flag-note { display:none; font-size:.84rem; margin-top:6px; padding:6px 10px; background:#fdf1f1; color:#a33; border-radius:8px; } .step.flagged .flag-note { display:block; }
+  .footer-note { color:var(--muted); font-size:.78rem; text-align:center; margin-top:24px; } .footer-note a { color:var(--accent); }
+  @media (min-width:900px), (orientation:landscape) and (min-width:640px) {
+    .wrap { max-width:1240px; } .video-shell { display:flex; flex-direction:column; align-items:center; }
+    .video-frame { width:min(100%, 97vh, 960px); padding-top:0; aspect-ratio:16/9; } .parts { width:min(100%, 97vh, 960px); }
+    .titleblock, .progress-row, .panel, #steps, .footer-note { width:100%; max-width:880px; margin-left:auto; margin-right:auto; }
+  }
+  @media print {
+    body { background:#fff; } .video-shell, .byline, .progress-row, .flag-btn, .flag-note, .footer-note, .quick-btn { display:none !important; }
+    .wrap { max-width:100%; padding:0; display:block; } h1 { font-size:16pt; margin-bottom:8px; }
+    .panel, .step { break-inside:avoid; box-shadow:none; } .step { border:1px solid #999; padding:8px 10px; margin-bottom:6px; }
+    .step.done { opacity:1; } .step.done .step-title { text-decoration:none; color:inherit; }
+    .tick { background:#fff !important; border:2px solid #555 !important; border-radius:4px; color:transparent !important; width:22px; height:22px; }
+    .timestamp { display:none !important; } .step-brief { display:block !important; } .has-brief .step-detail { display:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="video-shell">
+    <div class="video-frame"><div id="player"></div>
+      <div id="player-error" style="display:none; position:absolute; inset:0; background:#1c2733; color:#fff; padding:24px; font-size:.95rem;">
+        <p><strong>The video can't play here.</strong></p>
+        <p style="margin-top:8px; color:#b8c4d0;">YouTube blocks embeds on pages opened directly from a file. Open the guide from the site, or with <strong>Open Guide.cmd</strong> in the same folder.</p>
+        <p style="margin-top:12px;"><a id="yt-direct" href="https://www.youtube.com/watch?v=-xKS5cfKq0w" target="_blank" style="color:#7fd4a8;">Or watch directly on YouTube ↗</a></p>
+      </div>
+    </div>
+    <div class="parts" id="parts"></div>
+  </div>
+
+  <header class="titleblock">
+    <h1>Rebuild the R151F Gearbox in a 105 Series LandCruiser (1HZ)</h1>
+    <div class="byline">Three videos from one bench: <em>Boosted &amp; Built Garage</em>, R150F/R151F teardown and assembly, parts 1 to 3 (1 h 55 min all up). Figures checked against the Toyota factory repair manual for the LandCruiser 105 (RM616E, R151F section). Tap any step to jump the right video there; while it plays, tap the left or right side to skip back or forward 10 seconds, or the middle to pause.</div>
+  </header>
+
+  <div class="progress-row">
+    <div class="bar"><div id="bar-fill"></div></div>
+    <span class="progress-label" id="progress-label">0 of 96 done</span>
+    <button class="mode-btn" id="mode" title="Bullet-point steps for when you've done this before">⚡ Short &amp; sharp</button>
+    <button class="reset-btn" id="printbtn" title="Print a paper cheat sheet">🖨</button>
+    <button class="reset-btn" id="reset">Reset</button>
+  </div>
+
+  <div class="panel warn"><h2>Before you start</h2><p style="font-size:.9rem">The videos build a hybrid box for a Hilux Surf out of R150F and R151F parts, with the main shaft from a 105 series R151F like yours. Where the presenter machines, mixes or improvises for the hybrid, the step says so in the green box and tells you what a standard 105 R151F does instead, from the Toyota manual. Where his torque differs from the manual, the manual&#x27;s figure is shown and it wins. A gearbox weighs enough to hurt you: lift it with a jack or a second person, never alone from under the vehicle.</p></div>
+  <div class="panel">
+    <h2>🧰 Kit</h2>
+    <ul><li>Torque wrench covering 10 to 40 N·m (the box&#x27;s bolts) and one covering the transfer and crossmember bolts</li><li>Snap ring (circlip) pliers, internal and external, plus a snap ring expander for the two outer-race snap rings on reassembly</li><li>Hydraulic press, or access to one, with bearing splitters and drivers: the input, counter and output shaft bearings are pressed</li><li>Bearing and gear puller (two or three jaw) for the output shaft gears</li><li>Pin punch set and a soft hammer; brass drift</li><li>Vernier calipers and a feeler gauge set: thrust clearances and snap-ring selection come from measurements, not feel</li><li>T40 Torx socket (shift fork set bolts), 10 to 17 mm sockets and spanners, Allen keys</li><li>FIPG sealant 08826-00090 (Three Bond 1281) for the case and transfer adaptor faces, and thread sealant 08833-00080 (Three Bond 1344 or Loctite 242) for the plugs</li><li>Multi-purpose grease and clean gear oil for assembly</li><li>Gear oil to refill: 2.2 L, 75W-90 GL-4 or GL-5 (manual figure for the R151F; check your transfer separately)</li><li>New parts the manual marks non-reusable: oil seals (front bearing retainer, transfer adaptor), snap rings and lock nuts, the output shaft rear bearing, gaskets</li><li>A bench with room to lay parts out in order, marker and tape for labelling, trays for small parts, plenty of rags and degreaser</li></ul>
+    <p style="font-size:.85rem;color:var(--muted);margin-top:8px">Kit list drawn from the three videos and the factory manual&#x27;s R151F section. The manual&#x27;s own order for final assembly is case, snap rings, front bearing retainer, then the transfer adaptor last; the video does it the other way round, and the steps say where.</p>
+  </div>
+
+  <div id="steps"></div>
+
+  <p class="footer-note">
+    Built for a friend's 2006 LandCruiser 105 wagon. Steps written from the videos' transcripts and checked against the Toyota factory manual; where the two differ, the manual's figure is shown. Your ticks are saved on this device.<br>
+    Original videos: <a href="https://www.youtube.com/watch?v=-xKS5cfKq0w" target="_blank">Part 1 · Teardown</a> · <a href="https://www.youtube.com/watch?v=sEuM4biOi0Y" target="_blank">Part 2 · Shafts and gears</a> · <a href="https://www.youtube.com/watch?v=xttNybQ5JYw" target="_blank">Part 3 · Case, rails and adaptor</a> · <a href="https://lc100e.github.io/pdf/rm/rm616e/m_mtr151f_0001.pdf" target="_blank">factory manual, R151F section</a>
+  </p>
+</div>
+
+<script>
+const VIDEOS = [{"id": "-xKS5cfKq0w", "label": "Part 1 · Teardown", "title": "TOYOTA R150F/R151F GEARBOX TEAR DOWN [PART 1]", "mins": "37 min"}, {"id": "sEuM4biOi0Y", "label": "Part 2 · Shafts and gears", "title": "TOYOTA R150F/R151F GEARBOX ASSEMBLY [PART 2]", "mins": "48 min"}, {"id": "xttNybQ5JYw", "label": "Part 3 · Case, rails and adaptor", "title": "TOYOTA R150F/R151F GEARBOX ASSEMBLY [PART 3]", "mins": "30 min"}];
+const STEPS = [
+ {
+  "t": null,
+  "num": "Out 1",
+  "title": "Shift levers out from inside the cab",
+  "detail": "Separate seats: lift the front console panel and unplug its connectors, take out the six bolts holding the shift lever boot and retainer, cover the lever cap with a cloth, press it down and turn it anticlockwise, then pull the lever out. Bench seat: the lower cluster panel and the transfer lever hole cover come off first, then four bolts. Take the transfer lever off its nut, washer and lock pin.",
+  "brief": [
+   "Console or cluster panel off, connectors unplugged",
+   "Boot and retainer bolts out; press the cap down, turn anticlockwise, lift the lever",
+   "Transfer lever: nut, washer, lock pin"
+  ],
+  "manual": "Boot retainer bolts 6.5 N·m (66 kgf·cm, 58 in·lbf); transfer lever nut 12 N·m (120 kgf·cm, 9 ft·lbf). MP grease on the lever tip when it goes back. Manual MT-3.",
+  "v": null,
+  "end": null,
+  "chapter": "Before the bench: out of the truck (from the factory manual, not in the videos)"
+ },
+ {
+  "t": null,
+  "num": "Out 2",
+  "title": "Drain the oil",
+  "detail": "Raise the vehicle, drain the gearbox and note what comes out: metal in the oil tells you what to look for on the bench. The same grade goes back in later.",
+  "brief": [
+   "Drain plug out, oil into a clean pan, look for metal",
+   "Keep the plug and its gasket aside"
+  ],
+  "manual": "Oil API GL-4 or GL-5, SAE 75W-90, 2.2 litres. Drain and filler plugs 37 N·m (380 kgf·cm, 27 ft·lbf), new gaskets. Manual MT-3.",
+  "v": null,
+  "end": null
+ },
+ {
+  "t": null,
+  "num": "Out 3",
+  "title": "Disconnect everything on the box",
+  "detail": "Engine under cover off, both propeller shafts off, then the connectors: back-up light, neutral position, L4 position, No.1 speed sensor and the transfer switch or motor actuator your model has. Clutch release cylinder off its two bolts and tied aside with its line still connected. Stabiliser bar brackets off, front exhaust pipe disconnected.",
+  "brief": [
+   "Under cover, front and rear prop shafts",
+   "Every connector on the box and transfer",
+   "Release cylinder off (line stays on), stabiliser bar, front exhaust"
+  ],
+  "warn": "Mark the propeller shaft flanges before they come off so they go back the same way.",
+  "manual": "Release cylinder bolts 12 N·m (120 kgf·cm, 9 ft·lbf); stabiliser bar bracket bolts 18 N·m (185 kgf·cm, 13 ft·lbf). The exhaust, starter, crossmember, rear mounting and transmission-to-engine bolt torques are on the manual's components page MT-2. Manual MT-3 to MT-6.",
+  "v": null,
+  "end": null
+ },
+ {
+  "t": null,
+  "num": "Out 4",
+  "title": "Support the engine, take the crossmember, lower the box",
+  "detail": "Starter out, engine supported from below, then the rear mounting and crossmember. Take the transmission-to-engine bolts and bring the gearbox and transfer out together, on a transmission jack, as one unit. It is heavy and top-heavy with the transfer on.",
+  "brief": [
+   "Starter out, engine supported",
+   "Rear mounting and crossmember off",
+   "Transmission with transfer out as one unit, on a jack"
+  ],
+  "warn": "Never take the weight of a gearbox and transfer on your chest under the vehicle. A transmission jack or a second person, and stands under the vehicle, not just the jack.",
+  "v": null,
+  "end": null
+ },
+ {
+  "t": null,
+  "num": "Out 5",
+  "title": "On the bench: transfer off, then the outside of the box",
+  "detail": "The videos start with the intermediate plate already in the vice, so this is the manual's order for what comes before. Transfer off its six bolts, lifted straight up to save the adaptor seal. Back-up light switch, clutch housing (nine bolts), control shift lever retainer, the two restrict pins, the with-head screw plug and slotted spring pin, the transfer adaptor's ten bolts, then the front bearing retainer's eight bolts. Split the case from the intermediate plate with a brass bar, and lift the magnet off the plate.",
+  "brief": [
+   "Transfer off: six bolts, straight up",
+   "Switch, clutch housing, lever retainer, restrict pins, plug and pin",
+   "Transfer adaptor, front bearing retainer, split the case, magnet off"
+  ],
+  "manual": "Transfer bolts 69 N·m (700 kgf·cm, 51 ft·lbf); back-up light switch 44 N·m (450, 32); clutch housing bolts 36 N·m (370, 27); control shift lever retainer 18 N·m (185, 13); restrict pins 37 N·m (380, 27); transfer adaptor bolts 37 N·m (380, 27); front bearing retainer bolts 17 N·m (170, 12). Manual MT-8 to MT-16.",
+  "v": null,
+  "end": null
+ },
+ {
+  "t": 0,
+  "end": 211,
+  "num": "P1 Step 1",
+  "title": "Why this is a hybrid box, and why yours is not",
+  "detail": "The presenter is building a Hilux Surf box from two donors: an R150F out of a 4Runner and an R151F out of a 105 Series LandCruiser with a 1HZ. He wants the R151F's lower first and second ratios on the shorter R150F output shaft. Your job is simpler: a straight rebuild of one R151F.",
+  "brief": [
+   "Watch for how the box comes apart, not the parts mixing",
+   "Ignore the Surf and clutch talk"
+  ],
+  "adapt": "Your 105 box already has the R151F ratios the video is chasing (the video quotes roughly 3.8:1 first for the R150F against 4.3:1 for the R151F; the manual text gives no ratios, so treat those as the presenter's figures). Nothing from an R150F is needed.",
+  "v": 0,
+  "chapter": "Part 1 · Teardown"
+ },
+ {
+  "t": 211,
+  "end": 346,
+  "num": "P1 Step 2",
+  "title": "Learn the layout on the bench",
+  "detail": "Front of the box is the input shaft end, rear is the output shaft. From the front: 3-4 shift fork, 1-2 shift fork, third gear, second, first, then reverse where the idler slides across, and fifth at the very back. The Dyna fifth gear swap gets a mention; the presenter is not doing it.",
+  "brief": [
+   "Note the fork and gear order before you touch anything",
+   "Fifth lives at the back, behind the intermediate plate"
+  ],
+  "adapt": "The manual names things differently from the video: the 3-4 fork is Shift Fork No.2 on Hub Sleeve No.2, the 1-2 fork is Shift Fork No.1 (it rides in the groove of what the manual calls the reverse gear), and the fifth fork is Shift Fork No.3 on Hub Sleeve No.3. The output shaft in your LandCruiser box is the long one; the video says about 90 mm longer than the Hilux shaft.",
+  "manual": "Output shaft components MT-21; counter gear and reverse idler components MT-29",
+  "v": 0
+ },
+ {
+  "t": 346,
+  "end": 418,
+  "num": "P1 Step 3",
+  "title": "Look over the stripped donor R151F",
+  "detail": "The donor counter gear has lost half the teeth off its third gear, and the matching third gear on the output shaft is smashed. The synchro rings grip the gear cones well by feel, but the presenter still means to check them against the factory figure.",
+  "brief": [
+   "Check every gear tooth, not just the one that failed",
+   "Feel each synchro ring on its cone, then measure it"
+  ],
+  "adapt": "Do the manual's synchro check on your rings: push the ring onto the gear cone and turn it; it should lock. Then measure the gap between the back of the ring and the gear spline end with a feeler gauge, minimum 0.8 mm. Below that, replace the ring.",
+  "manual": "Synchronizer ring to gear spline end clearance: minimum 0.8 mm (0.031 in.) (MT-19, MT-25)",
+  "v": 0
+ },
+ {
+  "t": 418,
+  "end": 476,
+  "num": "Part A",
+  "title": "Teardown: cases off, intermediate plate in the vice",
+  "detail": "The front case and rear case are already off in the video, with the gear train hanging off the intermediate plate in a vice. The presenter says the cases are just bolts, plus disconnecting the shifter by a bolt or a roll pin depending on model.",
+  "brief": [
+   "Get the plate into a vice before starting on the forks",
+   "Keep each housing's bolts with that housing"
+  ],
+  "warn": "The manual mounts the plate in the vice on two clutch housing bolts with plate washers and nuts, bolt tips not protruding past the nuts, so the vice never grips a machined face.",
+  "adapt": "On your 105 box the rear case is the transfer adaptor, and the transfer comes off first (6 bolts; lift it straight up so the input gear spline does not cut the adaptor oil seal). Manual order after that: back-up light switch; clutch housing (9 bolts); control shift lever retainer and oil deflector (6 bolts); 2 restrict pins; with-head straight screw plug; drive the slotted spring pin out of the shift lever housing and shaft; 10 adaptor bolts and tap the adaptor off; front bearing retainer (8 bolts); 2 bearing snap rings; tap the case off the plate with a brass bar; take the magnet off the plate.",
+  "manual": "Transfer to adaptor bolts 69 N·m (700 kgf·cm, 51 ft·lbf); back-up light switch 44 N·m (450, 32); clutch housing bolts 36 N·m (370, 27); control shift lever retainer 18 N·m (185, 13); restrict pins 37 N·m (380, 27); transfer adaptor bolts 37 N·m (380, 27); front bearing retainer bolts 17 N·m (170, 12) with Three Bond 1344 or Loctite 242 on the threads; case joints FIPG 08826-00090 / Three Bond 1281 (MT-6, MT-10, MT-11)",
+  "v": 0
+ },
+ {
+  "t": 476,
+  "end": 543,
+  "num": "P1 Step 4",
+  "title": "Know what is inside the fork rails before you pull them",
+  "detail": "Each shift rail is held by a locking ball and spring under a plug, and pill-shaped interlock pins in the plate stop two rails moving together. The presenter takes all of them out rather than trying to keep them in place, and bags and labels each set as it comes off. He reaches for a T40 for the first plug.",
+  "brief": [
+   "Have labelled bags ready before the first ball drops",
+   "Expect a ball, a spring and an interlock pin per rail"
+  ],
+  "warn": "The ball in the reverse shift fork springs out when shift fork shaft No.4 is pulled (manual notice). Keep a hand over it.",
+  "adapt": "The manual removes the four plugs with a hexagon (Allen) key, then lifts out three springs and balls with a magnetic finger; the only T40 it names is the reverse restrict pin plug in the transfer adaptor. Check what fits your plugs before forcing a bit. The plug threads take sealant on refit.",
+  "manual": "Locking ball straight screw plugs: 19 N·m (190 kgf·cm, 14 ft·lbf), threads sealed with Three Bond 1344 or Loctite 242 (MT-11)",
+  "v": 0
+ },
+ {
+  "t": 543,
+  "end": 570,
+  "num": "P1 Step 5",
+  "title": "Top plug out: spring, then the ball",
+  "detail": "With the top plug out, the spring comes out easily; the ball underneath is awkward to reach. The plan is to take the 3-4 shift fork off its rail, remove the snap ring, slide the rail back out of the plate, and then the ball can be fished out.",
+  "brief": [
+   "Plug, spring, ball: bag them as a set",
+   "Fork off, snap ring off, rail out"
+  ],
+  "adapt": "The 3-4 fork is bolted to its rail. The manual removes two set bolts, one each from shift forks No.1 and No.2, before any rail moves; the video has already taken this one out.",
+  "manual": "Shift fork set bolts: 20 N·m (200 kgf·cm, 14 ft·lbf) (MT-11)",
+  "v": 0
+ },
+ {
+  "t": 570,
+  "end": 667,
+  "q": 580,
+  "num": "P1 Step 6",
+  "title": "Knock the rail snap ring off and pull the first rail",
+  "detail": "The snap rings on the rails are driven off, not pulled: rest a pair of pliers against the ring where it will land and tap it off so it does not fly. Rotate the rail to free it, lift the 3-4 fork off, draw the rail out, and the ball drops down. Put the fork bolt back in the fork. Repeat for the other rails.",
+  "brief": [
+   "Pliers as a stop, tap the ring off",
+   "Rail out, fork off, catch the ball",
+   "Fork bolt back into its own fork"
+  ],
+  "warn": "One ring flew off and was lost for a while. Work over a tray or towel; the manual shows one snap ring per rail and gives no sizes, so every one matters.",
+  "adapt": "Manual order: shaft No.2 (3-4 fork) out through forks No.1 and No.2, interlock pin out with a magnetic finger; shaft No.1 with its straight pin out of fork No.1; shaft No.3 out of fork No.3 and the reverse shift fork; then shaft No.4 (ball and spring in the reverse fork). Snap rings come off with two screwdrivers and a hammer.",
+  "manual": "Shift fork shafts and snap rings: MT-12 steps 14 to 18",
+  "v": 0
+ },
+ {
+  "t": 667,
+  "end": 753,
+  "q": 678,
+  "num": "P1 Step 7",
+  "title": "Fifth-gear fork: punch the roll pin, then the circlip",
+  "detail": "The fifth-gear fork is pinned to its rail with a roll pin instead of a bolt. Drive it through with a pin punch of the right size, then tap the snap ring off with two screwdrivers because there is no room for pliers. Put the roll pin back in the fork so it is not lost, and bag the detent parts.",
+  "brief": [
+   "Pin punch through the roll pin",
+   "Two screwdrivers on the snap ring",
+   "Roll pin back into the fork"
+  ],
+  "adapt": "Manual: drive the slotted spring pin out of shift fork No.3 with a pin punch and hammer. No punch size is given; match it to the pin.",
+  "manual": "Slotted spring pin, shift fork No.3 (MT-11 step 13)",
+  "v": 0
+ },
+ {
+  "t": 753,
+  "end": 800,
+  "num": "P1 Step 8",
+  "title": "Unbolt the reverse shift arm bracket",
+  "detail": "Two bolts hold the reverse shift arm bracket to the plate. A socket will not fit, so crack them with a spanner and finish by hand. The reverse shift arm comes away and is bagged with its small parts.",
+  "brief": [
+   "Spanner on the two bracket bolts",
+   "Bag the arm with its E-ring"
+  ],
+  "adapt": "The manual takes the reverse shift fork and arm off together, prises the E-ring off with a screwdriver to separate them, then unbolts the bracket. On refit, line the arm up with the pivot on the bracket.",
+  "manual": "Reverse shift arm bracket bolts: 18 N·m (185 kgf·cm, 13 ft·lbf) (MT-13)",
+  "v": 0
+ },
+ {
+  "t": 800,
+  "end": 840,
+  "num": "Part B",
+  "title": "Teardown: the gear train, what is tight and what is loose",
+  "detail": "The presenter sizes up the rear of the plate. On the R151F the fifth gear was loose on its shaft but the bearing was very tight and beat a normal puller; on this box the spacer is also loose, which he did not expect. His plan is a snap ring off the counter shaft first, then a puller.",
+  "brief": [
+   "Feel for play in fifth gear and the spacer before pulling",
+   "Note what is tight so you can plan the puller"
+  ],
+  "adapt": "Before pulling anything, the manual measures counter fifth gear thrust clearance with a feeler gauge. Do this on your box; it tells you whether the thrust washer and snap ring stack is right.",
+  "manual": "Counter 5th gear thrust clearance: standard 0.10 to 0.35 mm (0.0039 to 0.0138 in.), maximum 0.40 mm (0.0157 in.) (MT-14)",
+  "v": 0
+ },
+ {
+  "t": 840,
+  "end": 868,
+  "num": "P1 Step 9",
+  "title": "Remove the big snap ring on the counter shaft",
+  "detail": "This ring is too big for ordinary snap ring pliers, so it is worked off with screwdrivers. The matching ring on the output shaft can stay for now.",
+  "brief": [
+   "Counter shaft ring off",
+   "Output shaft ring stays for now"
+  ],
+  "adapt": "The manual taps this ring out with two screwdrivers and a hammer and, on refit, selects a replacement for minimum axial play from a lettered range.",
+  "manual": "Gear spline piece No.5 snap ring: A 2.80 to 2.85 mm through G 3.10 to 3.15 mm, in 0.05 mm steps (MT-14)",
+  "v": 0
+ },
+ {
+  "t": 868,
+  "end": 932,
+  "q": 898,
+  "num": "P1 Step 10",
+  "title": "Pull the fifth-gear hub off the counter shaft",
+  "detail": "Toyota left two threaded M8 holes in the hub assembly. Wind in two M8 bolts and set a puller on them. Pull by hand rather than with an impact so you can feel it let go. Lay the pieces down in the order they came off.",
+  "brief": [
+   "Two M8 bolts, puller on them",
+   "Hand pressure, no impact"
+  ],
+  "adapt": "The manual pulls gear spline piece No.5 with SST 09950-50010 and lifts counter fifth gear and hub sleeve No.3 off together. On refit it drives the spline piece on with SST 09316-60011 (09316-00011), synchro ring slots lined up with the shifting keys, while supporting the front of the counter gear with a 1.3 to 2.4 kg hammer or similar.",
+  "manual": "SST 09950-50010 (removal); SST 09316-60011 (09316-00011) (install) (MT-15)",
+  "v": 0
+ },
+ {
+  "t": 932,
+  "end": 993,
+  "q": 949,
+  "num": "P1 Step 11",
+  "title": "Rear bearing retainer off, reverse idler shaft out",
+  "detail": "The fifth assembly is stopped by the bearing, so take the four bolts out of the rear bearing retainer and juggle the retainer off. The reverse idler gear shaft was held by that plate and now slides out towards the rear. One more small part drops out as it goes.",
+  "brief": [
+   "Four bolts, retainer off with some finesse",
+   "Reverse idler shaft out to the rear"
+  ],
+  "adapt": "On refit the manual lines the retainer up with the groove in the reverse idler gear shaft, and the reverse shift arm with the shaft.",
+  "manual": "Rear bearing retainer bolts: 18 N·m (185 kgf·cm, 13 ft·lbf) (MT-15)",
+  "v": 0
+ },
+ {
+  "t": 993,
+  "end": 1031,
+  "num": "P1 Step 12",
+  "title": "Take the bearing snap rings off",
+  "detail": "Now there is room to get at the snap rings on the bearings in the plate. They are not strong and come off easily.",
+  "brief": [
+   "Centre bearing ring and counter rear bearing ring off"
+  ],
+  "adapt": "The manual uses a snap ring expander on the output shaft centre bearing ring and snap ring pliers on the counter rear bearing ring. The counter rear bearing itself stays in the plate until driven out with SST 09950-60010 (09951-00620) and 09950-70010 (09951-07150).",
+  "manual": "MT-15 step 28, MT-16 step 30",
+  "v": 0
+ },
+ {
+  "t": 1031,
+  "end": 1071,
+  "num": "P1 Step 13",
+  "title": "Tap the counter shaft out",
+  "detail": "With the rings off, tap the counter shaft forward out of the plate. Counter fifth gear comes off the back, then the split needle roller bearing, then the spacer, and the shaft passes through. There is a small straight pin in the shaft; do not lose it.",
+  "brief": [
+   "Tap the counter shaft through",
+   "Fifth gear, needle bearing, spacer, pin"
+  ],
+  "adapt": "The manual takes the output shaft, counter gear and input shaft out of the plate as one unit, pulling on the counter gear and tapping the plate with a plastic hammer; the video does it piecemeal. The straight pin locates the thrust washer. Check the counter gear journal while it is out.",
+  "manual": "Counter gear journal minimum diameter: 27.860 mm (1.0968 in.) (MT-31)",
+  "v": 0
+ },
+ {
+  "t": 1071,
+  "end": 1100,
+  "num": "P1 Step 14",
+  "title": "Lift off the input shaft, then the output shaft",
+  "detail": "The input shaft lifts off the front of the output shaft; there is a needle roller bearing race between them, so mind it. Then the output shaft comes out of the plate.",
+  "brief": [
+   "Input shaft off, catch the needle bearing",
+   "Output shaft out"
+  ],
+  "adapt": "Your LandCruiser box's input shaft may not match the Hilux parts in the video; check against your box, not the screen. If you need to change the input shaft bearing: snap ring off with an expander, press the bearing off, press the new one on with SST 09506-35010, then select a snap ring for minimum axial play.",
+  "manual": "Input shaft bearing snap ring: A 2.10 to 2.15 mm through G 2.40 to 2.45 mm; SST 09506-35010 (MT-20)",
+  "v": 0
+ },
+ {
+  "t": 1100,
+  "end": 1132,
+  "num": "Part C",
+  "title": "Teardown: output shaft, start at the front",
+  "detail": "Working from the front: another snap ring off, then third gear should slide off. On this corroded shaft the gear is loose but the synchro hub is stuck and there is nothing to grab, so the presenter decides to press the stack off from the back first, then flip the shaft.",
+  "brief": [
+   "Front snap ring off",
+   "If the hub is stuck, go to the press"
+  ],
+  "adapt": "Before any pressing, the manual measures each gear's thrust clearance (feeler gauge) and radial clearance (dial indicator). On your box these decide whether gears, needle bearings or the shaft are reusable; the video skipped them because its gears were scrap.",
+  "manual": "Thrust clearance: 1st 0.20 to 0.45 mm (max 0.50); 2nd and 3rd 0.10 to 0.25 mm (max 0.30). Radial clearance: 1st 0.020 to 0.073 mm; 2nd and 3rd 0.015 to 0.068 mm; maximum 0.160 mm for all (MT-22)",
+  "v": 0
+ },
+ {
+  "t": 1132,
+  "end": 1201,
+  "q": 1157,
+  "num": "P1 Step 15",
+  "title": "Press the rear stack off: fifth gear, bearing, thrust washer, first gear",
+  "detail": "Remove the rear snap ring first: ease it to where a screwdriver can lever the rest off so it does not fly. Support the shaft under the gear on the press plates and press the shaft through. Fifth gear, the centre bearing, the thrust washer and first gear come off, and there is another straight pin to keep.",
+  "brief": [
+   "Snap ring off, then press",
+   "Support under the gear",
+   "Keep the straight pin"
+  ],
+  "warn": "Pressing with the gear carrying the load can crack it. The presenter accepts that because these gears are scrap. If your gears are good, use a split puller or bearing splitter under the stack so the load is spread round the circumference.",
+  "adapt": "Manual: press off the 5th gear, centre bearing, thrust washer and 1st gear; take the inner, middle and outer synchro rings off 1st gear; remove the straight pin, needle roller bearing and spacer. On refit the centre bearing goes on with SST 09316-60011 (09316-00011, 09316-00071), snap ring groove to the rear, and 5th gear with SST 09316-60011 (09316-00031).",
+  "manual": "Output shaft rear bearing snap ring: A 2.65 to 2.70 mm through S 3.45 to 3.50 mm (MT-13); rear bearing removal SST 09950-40011 (MT-14)",
+  "v": 0
+ },
+ {
+  "t": 1201,
+  "end": 1245,
+  "q": 1221,
+  "num": "P1 Step 16",
+  "title": "Open the next snap ring and press off reverse gear and second",
+  "detail": "Spread the next ring, then press the shaft through again so the reverse gear and its clutch hub come off with the second gear cluster. The needle roller bearing sits inside, so keep that cluster together and in order for now, and pick up the ring.",
+  "brief": [
+   "Snap ring open, press through",
+   "Keep second gear's cluster together"
+  ],
+  "adapt": "Manual: tap the snap ring out with two screwdrivers and a hammer, press off the reverse gear assembly and 2nd gear assembly, remove the needle roller bearing and the three synchro rings from 2nd gear. Three shifting keys and springs live in clutch hub No.1. On refit select the snap ring for minimum axial play.",
+  "manual": "2nd gear and reverse gear snap ring: A 2.30 to 2.35 mm through G 2.60 to 2.65 mm (MT-27)",
+  "v": 0
+ },
+ {
+  "t": 1245,
+  "end": 1309,
+  "num": "P1 Step 17",
+  "title": "Flip the shaft and press third gear and its hub off the front",
+  "detail": "Only the front cluster is left. Turn the shaft over, raise it on the press and press third gear and hub sleeve No.2 off the front. On the earlier R151F this cluster tapped off by hand; corrosion made this one tight. You end with a bare output shaft to inspect before reuse.",
+  "brief": [
+   "Flip, raise, press the front cluster off",
+   "Bare shaft: inspect before reuse"
+  ],
+  "adapt": "Manual: snap ring off with an expander, press off hub sleeve No.2 assembly and 3rd gear assembly, remove the needle roller bearing and the three synchro rings. Three shifting keys and springs are in clutch hub No.2.",
+  "manual": "3rd gear and hub sleeve No.2 snap ring: A 1.80 to 1.85 mm through G 2.10 to 2.15 mm (MT-27)",
+  "v": 0
+ },
+ {
+  "t": 1309,
+  "end": 1380,
+  "num": "P1 Step 18",
+  "title": "Shaft comparison: the LandCruiser output shaft is the long one",
+  "detail": "Side by side, the R151F shaft from the LandCruiser is about 90 mm longer than the R150F Hilux shaft. The presenter will stack the R151F gears on the short Hilux shaft and use the R151F intermediate plate, plus the oil tray that sat under the counter gear on the R151F.",
+  "brief": [
+   "Do not swap shafts: yours stays long",
+   "Refit the oil receiver under the counter gear"
+  ],
+  "adapt": "This is the heart of the hybrid and does not apply to you. Your 105 box keeps its long output shaft because it mates to the transfer. The oil tray is the manual's Oil Receiver, a standard R151F part in the components drawing; fit it back where it came from.",
+  "manual": "Oil receiver: components drawing MT-8",
+  "v": 0
+ },
+ {
+  "t": 1380,
+  "end": 1428,
+  "num": "P1 Step 19",
+  "title": "Counter gear: the other half of the ratio",
+  "detail": "The R150F counter gear is set aside because its fixed gears are the other half of the ratio; the build needs an R151F counter gear. All its gears are fixed, so the only work on it is pressing the bearing off and fitting new ones.",
+  "brief": [
+   "Counter gear carries fixed gears: the ratio lives here",
+   "Press the old bearing off, fit new"
+  ],
+  "adapt": "You keep your own counter gear unless it is damaged. The video says all R151F counter gears are the same; the manual neither confirms nor denies that, so if you must replace it, order by your box's part number. Front bearing: snap ring off with an expander, press the bearing off with SST 09950-00020, replace the side race, press the new bearing and race on with a socket, then select a snap ring.",
+  "manual": "Counter gear front bearing snap ring: A 2.05 to 2.10 mm through F 2.30 to 2.35 mm; SST 09950-00020 (MT-33)",
+  "v": 0
+ },
+ {
+  "t": 1428,
+  "end": 1505,
+  "num": "Part D",
+  "title": "Aside: what came out of the Surf",
+  "detail": "The Surf is on the hoist with its box out. The presenter found a hacked spigot bearing with weld marks, very notchy, and is changing the rear main seal while he is there. The flywheel is already a solid conversion and the clutch goes to his clutch shop.",
+  "brief": [
+   "While the box is out, check the spigot bearing and rear main seal"
+  ],
+  "adapt": "The engine side here is a different vehicle (Hilux Surf). For your 1HZ the check is the same in principle: spigot (pilot) bearing, rear main seal, flywheel face. The R151F manual section has no figures for these; use the engine and clutch sections of RM616E.",
+  "v": 0
+ },
+ {
+  "t": 1505,
+  "end": 1588,
+  "num": "P1 Step 20",
+  "title": "The Surf's R150F: kept whole as a reference, and why first gear popped out",
+  "detail": "The presenter keeps this box assembled as a visual guide for the rebuild and leans on the service manual for end float, which is set with snap rings of different thickness. The fault: a shift fork shaft overextends because its C-clip broke; half of it was stuck to the magnet.",
+  "brief": [
+   "Keep a photo record if you have no spare box",
+   "Check the magnet for broken bits"
+  ],
+  "adapt": "The manual takes the magnet off the intermediate plate early in disassembly (step 9). Look at what is on it before you clean it; a broken snap ring there explains a shifting fault, as it did here.",
+  "manual": "Jumps out of gear: locking ball spring, shift fork, gear, bearing (troubleshooting MT-1)",
+  "v": 0
+ },
+ {
+  "t": 1588,
+  "end": 1664,
+  "num": "P1 Step 21",
+  "title": "Differences spotted: a nut on fifth, spacer play, synchro hub springs",
+  "detail": "This R150F has a nut behind fifth gear where the other R150F and the R151F use a circlip. There is a touch of play at the spacer; the R151F had a fair bit, the other R150F was tight. The presenter has a range of circlip thicknesses to take the play out, and expects the R151F synchro hubs to use a different key spring style.",
+  "brief": [
+   "Nut or circlip on fifth: note which yours has",
+   "Set spacer play with the right snap ring"
+  ],
+  "adapt": "Your R151F uses snap rings, not a nut, at the rear bearing (manual components drawings MT-8 and MT-21). Minimum axial play is set by selecting from the lettered range.",
+  "manual": "Output shaft rear bearing snap ring: A 2.65 to 2.70 mm through S 3.45 to 3.50 mm in 0.05 mm steps (MT-13)",
+  "v": 0
+ },
+ {
+  "t": 1664,
+  "end": 1811,
+  "num": "P1 Step 22",
+  "title": "The parts haul: counter gear, snap rings, bearings, seals, third gear",
+  "detail": "A new genuine R151F counter gear, a new third gear to match, bearings a precision engineer friend flagged, a gearbox mount, seals for the extension housing and transfer, and a large set of snap rings in different thicknesses, listed against each location. Flywheel and clutch bolts are on a second order.",
+  "brief": [
+   "Order snap rings for every selectable location",
+   "New seals for the front retainer and transfer adaptor"
+  ],
+  "adapt": "A standard rebuild does not need a new counter gear or third gear unless yours are damaged. Selectable snap rings in the manual sit at: input shaft bearing, counter gear front bearing, 3rd gear hub, 2nd gear hub, gear spline piece No.5, and the output shaft rear bearing; each in 0.05 mm steps (the video's 50 micron is the same thing). Seals: front bearing retainer oil seal drives in 11.7 ± 0.5 mm from the retainer end; transfer adaptor oil seal 1.5 ± 0.3 mm.",
+  "manual": "Front retainer seal SST 09950-60010 (09951-00510), 09950-70010 (09951-07150) (MT-36); adaptor seal SST 09950-60010 (09951-00570), 09950-70010 (09951-07150) (MT-38); oil API GL-4 or GL-5, SAE 75W-90, 2.2 litres; drain and filler plugs 37 N·m (380 kgf·cm, 27 ft·lbf) (MT-3)",
+  "v": 0
+ },
+ {
+  "t": 1811,
+  "end": 1911,
+  "q": 1860,
+  "num": "P1 Step 23",
+  "title": "Check output shaft runout with a dial indicator",
+  "detail": "The shaft sits between the press plates on their small legs with a dial indicator on a journal. Zero it, turn the shaft slowly through several turns and watch the needle. This shaft reads about 0.04 mm against a 0.06 mm maximum, well inside.",
+  "brief": [
+   "Shaft on V-blocks or press plates, indicator on a journal",
+   "Several full turns, watch the swing"
+  ],
+  "adapt": "The manual figure is the same as the video's: maximum runout 0.06 mm. While the shaft is bare, also measure the flange thickness and the three gear journals with a micrometer.",
+  "manual": "Runout maximum 0.06 mm (0.0024 in.); flange minimum thickness 4.70 mm; journal minimum diameter: 1st 38.860 mm, 2nd 46.860 mm, 3rd 37.860 mm (MT-24)",
+  "v": 0
+ },
+ {
+  "t": 1911,
+  "end": 2156,
+  "num": "P1 Step 24",
+  "title": "Aside: the clutch",
+  "detail": "A rundown of the Surf's clutch: a dual mass flywheel already converted to solid, roughly, with poor welds, now skimmed by the clutch shop; the old pressure plate was a heavy duty cover with a standard diaphragm, so soft. The new clutch has a much higher clamp load with reasonable pedal effort.",
+  "brief": [
+   "Have the flywheel checked and skimmed while the box is out"
+  ],
+  "adapt": "None of these parts or numbers apply to a 1HZ LandCruiser. If your clutch is due, have a clutch specialist check the cover on a rig the same way; the R151F manual section carries no clutch figures.",
+  "v": 0
+ },
+ {
+  "t": 2156,
+  "end": 2244,
+  "num": "P1 Step 25",
+  "title": "Clutch-side parts to have ready, and what comes next",
+  "detail": "New flywheel bolts, a new clutch fork (they break with uprated clutches), throwout bearing, spigot bearing, a dummy input shaft for lining the clutch up, and a solid clevis pin for the pedal. The clutch goes in off camera; Part 2 starts assembling the box.",
+  "brief": [
+   "Dummy input shaft for alignment",
+   "New fork, throwout and spigot bearings"
+  ],
+  "adapt": "Order these for the 1HZ, not a Surf. The clevis pin change is specific to the presenter's pedal; check whether your pedal has a damped pin before buying one.",
+  "v": 0
+ },
+ {
+  "t": 0,
+  "end": 137,
+  "num": "P2 Step 1",
+  "title": "Before you start: what has been checked, and which parts are which",
+  "detail": "The main shaft was checked in the previous video: runout with a dial indicator and the bearing seat dimensions, all in spec, then cleaned with Scotch-Brite. The presenter says the R151F main shaft (LandCruiser HZJ) is about 90 to 100 mm longer than the Hilux R150F one; the case and gears are the same, the synchros differ.",
+  "brief": [
+   "Lay parts out in teardown order before starting",
+   "Confirm main shaft runout and journals are in spec"
+  ],
+  "adapt": "The main shaft the video builds is the R151F one from a 105 series, the same as your box. Every other part in your box is R151F too, so the 'which box did this come from' worries in this video do not apply to you; follow the RM616E manual figures given in each step.",
+  "manual": "Output shaft runout max 0.06 mm (0.0024 in.); flange min thickness 4.70 mm (0.1850 in.); journal min diameter 1st 38.860 mm, 2nd 46.860 mm, 3rd 37.860 mm.",
+  "v": 1,
+  "chapter": "Part 2 · Shafts and gears"
+ },
+ {
+  "t": 137,
+  "end": 261,
+  "q": 148,
+  "num": "P2 Step 2",
+  "title": "Inspect the 4th gear synchro ring on the input shaft",
+  "detail": "Look at the ribs inside the bronze ring and the cone on the gear it grips; worn ribs or a glossy cone are the first signs. Seat the ring on the cone and measure the gap between the ring back and the gear with feeler gauges. The video reads about 1.1 mm and passes the input shaft, bearing and all.",
+  "brief": [
+   "Visual check of ring ribs and gear cone",
+   "Feeler gauge between ring back and gear: at least 0.8 mm"
+  ],
+  "adapt": "The video quotes 0.8 to 1.5 mm. The manual gives only a minimum of 0.8 mm; under that, replace the ring. The manual also checks braking effect: push the ring onto the cone and turn it, it must lock. The video skips rebuilding the input shaft bearing here; the manual's bearing and snap ring figures are below if yours needs doing.",
+  "manual": "Synchronizer ring to gear spline end clearance: minimum 0.8 mm (0.031 in.). Input shaft bearing: press on with SST 09506-35010; snap ring selected for minimum axial play, marks A to G, 2.10 to 2.45 mm.",
+  "v": 1
+ },
+ {
+  "t": 261,
+  "end": 389,
+  "q": 345,
+  "num": "P2 Step 3",
+  "title": "Press the front bearing onto the counter gear",
+  "detail": "Use the old counter shaft as a reference: the snap ring groove faces outward. Smear bearing mounting paste on the seat, fit the thin thrust washer (side race) first, then start the bearing square. Press on the inner race with a socket, holding the outer race up against it so it goes on true. It does not take much force.",
+  "brief": [
+   "Side race on first, snap ring groove outward",
+   "Press on the inner race only"
+  ],
+  "warn": "Never press through the outer race and balls; the socket must sit on the inner race.",
+  "adapt": "The video fits a brand-new counter gear bought for the hybrid and stresses its ratios must match the R151F main shaft. Your 105 is a matched set already; reuse your counter gear unless teeth are damaged or the journal is under the manual minimum, and renew the front bearing only if it feels rough.",
+  "manual": "Counter gear journal minimum diameter 27.860 mm (1.0968 in.). Front bearing: remove with SST 09950-00020 and a press, replace the side race, install the new bearing and side race with a socket wrench and press.",
+  "v": 1
+ },
+ {
+  "t": 389,
+  "end": 488,
+  "q": 427,
+  "num": "P2 Step 4",
+  "title": "Select and fit the counter front bearing snap ring",
+  "detail": "The presenter ordered every snap ring size from the original up for each location and labelled them. Try rings until you find the thickest that still seats; that gives minimum axial play. The ring has a bevelled face so the pliers stay in when removing it; fit it that way, do not overstretch it, and tap it to see it rotate freely in its groove.",
+  "brief": [
+   "Thickest ring that seats, minimum axial play",
+   "Bevel faces out, do not overstretch",
+   "Tap it round to confirm it is seated"
+  ],
+  "manual": "Counter gear front bearing snap ring, select for minimum axial play: A 2.05-2.10, B 2.10-2.15, C 2.15-2.20, D 2.20-2.25, E 2.25-2.30, F 2.30-2.35 mm. Fit with a snap ring expander.",
+  "v": 1
+ },
+ {
+  "t": 488,
+  "end": 602,
+  "num": "P2 Step 5",
+  "title": "Input shaft length: the Hilux swap, and cleaning the oil holes",
+  "detail": "The R151F input shaft is 25 to 30 mm longer than the Surf's R150F one (about 254 mm against 225 mm, cone base to tip), so the presenter strips the Surf box for its shorter shaft. Its bearing looked poor and both oil holes, to the bearing and to the gear, were blocked; he cleans them and swaps the better bearing across.",
+  "brief": [
+   "Measure cone base to shaft tip",
+   "Clear every oil hole in the input shaft before fitting the bearing"
+  ],
+  "adapt": "Hybrid only. The long shaft the video measures at about 254 mm is the 105 series R151F one, which is what your box has; keep it, do not swap. Still check the oil holes are clear. If your bearing needs replacing, press it off and on and reselect the snap ring per the manual.",
+  "manual": "Input shaft bearing: remove snap ring with a snap ring expander, press bearing off, press new bearing on with SST 09506-35010, snap ring A to G 2.10-2.45 mm for minimum axial play.",
+  "v": 1
+ },
+ {
+  "t": 602,
+  "end": 878,
+  "num": "P2 Step 6",
+  "title": "Third gear: two synchro designs and a ring at its limit",
+  "detail": "The R151F's third gear was smashed. The new gear bought has no slots in its face, so it suits a single-ring synchro, not the R151F three-piece pack. The R151F ring measures 0.6 mm. The Surf's R150F third gear and ring check out at 0.9 mm, so the video uses those; third's ratio is the same in both boxes.",
+  "brief": [
+   "Match gear, synchro ring and hub as a set",
+   "Feeler gauge the ring: under 0.8 mm means replace"
+  ],
+  "warn": "The video calls 0.6 mm the lowest acceptable limit. The manual's minimum is 0.8 mm, so a 0.6 mm ring is worn out and must be replaced, not reused.",
+  "adapt": "Your R151F uses the three-piece synchro (inner, middle and outer ring) on 1st, 2nd and 3rd; the slots the video points out on the gear face are for it. The video's 3rd gear and ring are Hilux R150F single-ring parts, do not copy that. If your 3rd gear or rings are damaged, buy R151F-pattern parts and keep gear, rings and hub as a matching set.",
+  "manual": "Synchronizer ring to gear spline end clearance minimum 0.8 mm (0.031 in.); replace the ring if less. Braking effect: install inner, middle and outer ring, push onto the cone and turn, it must lock.",
+  "v": 1
+ },
+ {
+  "t": 878,
+  "end": 979,
+  "q": 892,
+  "num": "P2 Step 7",
+  "title": "Prepare third gear: scuff the cone and oil the needle roller",
+  "detail": "Degrease the gear, then rub the synchro cone with Scotch-Brite to take the gloss off so the ring grips; do this on every used gear. Make sure the gear's oil holes are clear. Oil the needle roller bearing, slide it onto the shaft, then slide third gear over it.",
+  "brief": [
+   "Scotch-Brite the synchro cone",
+   "Oil holes clear, bearing oiled",
+   "Needle roller, then 3rd gear onto the shaft"
+  ],
+  "manual": "Coat all sliding and rotating surfaces with gear oil before reassembly. 3rd gear radial clearance standard 0.015-0.068 mm, maximum 0.160 mm; 3rd gear journal minimum 37.860 mm.",
+  "v": 1
+ },
+ {
+  "t": 979,
+  "end": 1054,
+  "q": 1017,
+  "num": "P2 Step 8",
+  "title": "Press hub No.2 (3rd/4th) onto the shaft",
+  "detail": "One face of the hub has a chamfer, the other is square with a witness mark from thrust load; the square face goes against the gear. Set the press so it bears on the hub's inner ring, not the sliding sleeve, and press the hub down to its seat on the shaft.",
+  "brief": [
+   "Square face toward 3rd gear",
+   "Press on the inner hub, not the sleeve"
+  ],
+  "warn": "Pressing on the outer sleeve can spring the keys or damage the sleeve; the ram must sit on the hub centre.",
+  "adapt": "On the R151F, before pressing, sit the three-piece ring on 3rd gear with the outer ring slots on the shifting keys and the inner ring's projection lined up with the clutch hub No.2 slots, as the manual says; the video has a single ring here.",
+  "manual": "Install 3rd gear assembly and hub sleeve No.2 assembly with a press; place the synchronizer ring on the gear with its slots aligned to the shifting keys, and align the projection of the inner ring with the slots of clutch hub No.2.",
+  "v": 1
+ },
+ {
+  "t": 1054,
+  "end": 1087,
+  "q": 1064,
+  "num": "P2 Step 9",
+  "title": "Check 3rd gear thrust clearance",
+  "detail": "With the hub home, slide feeler gauges between 3rd gear and the hub. The video reads about 0.13 mm and calls it good.",
+  "brief": [
+   "Feeler gauge between 3rd gear and hub No.2",
+   "Target 0.10 to 0.25 mm"
+  ],
+  "adapt": "The video says 0.1 to 0.2 from memory. The manual: 0.10 to 0.25 mm standard, 0.30 mm maximum.",
+  "manual": "2nd and 3rd gear thrust clearance: standard 0.10-0.25 mm (0.0039-0.0098 in.), maximum 0.30 mm (0.0118 in.).",
+  "v": 1
+ },
+ {
+  "t": 1087,
+  "end": 1173,
+  "q": 1096,
+  "num": "P2 Step 10",
+  "title": "Fit the hub No.2 snap ring",
+  "detail": "Pick the thickest ring that seats for minimum axial play, face it the right way and fit it with snap ring pliers. Check it is fully home by tapping it round with a pin punch. The presenter then shows how a synchro works: the fork pushes the sleeve, the ring brakes the gear, the sleeve slides over and locks it to the shaft.",
+  "brief": [
+   "Thickest ring that seats",
+   "Pin punch round the ring to confirm it is home"
+  ],
+  "manual": "Hub sleeve No.2 snap ring, minimum axial play: A 1.80-1.85, B 1.85-1.90, C 1.90-1.95, D 1.95-2.00, E 2.00-2.05, F 2.05-2.10, G 2.10-2.15 mm. Install with a snap ring expander.",
+  "v": 1
+ },
+ {
+  "t": 1173,
+  "end": 1216,
+  "q": 1197,
+  "num": "P2 Step 11",
+  "title": "Turn the shaft over: 2nd gear on",
+  "detail": "Now stack from the rear. This 2nd gear is from the R151F and its thrust faces are good. Oil the needle roller bearing, slide it on, then drop 2nd gear down over it with its cone facing the rear.",
+  "brief": [
+   "Oil the needle roller",
+   "2nd gear over it, cone toward the rear"
+  ],
+  "manual": "2nd gear journal minimum diameter 46.860 mm (1.8449 in.); radial clearance standard 0.015-0.068 mm, maximum 0.160 mm.",
+  "v": 1
+ },
+ {
+  "t": 1216,
+  "end": 1336,
+  "q": 1300,
+  "num": "P2 Step 12",
+  "title": "Hub No.1 (1st/2nd) and its three-piece synchro",
+  "detail": "This hub and sleeve are from the R151F. The synchro is an inner ring, an intermediate friction ring and an outer brass ring, and the hub uses spring-loaded keys rather than the older circlip type. The presenter does not dismantle the hubs. Scuff the friction ring. The hub's lip faces down toward 2nd gear; the thrust face goes outward.",
+  "brief": [
+   "Clean and scuff the three rings",
+   "Hub lip toward 2nd gear"
+  ],
+  "adapt": "This is your pattern of hub and synchro. If you do take a hub apart, the manual fits the 3 key springs to the clutch hub, pushes each key in with a screwdriver, then slides the hub into the sleeve (reverse gear) while holding the 3 keys in.",
+  "manual": "Install clutch hub No.1 into reverse gear: fit the 3 shifting key springs, install the 3 shifting keys while pushing the springs with a screwdriver, then install the hub while pushing the 3 keys.",
+  "v": 1
+ },
+ {
+  "t": 1336,
+  "end": 1466,
+  "num": "P2 Step 13",
+  "title": "Fit the synchro pack and press hub No.1 on",
+  "detail": "Oil the pack and drop it onto 2nd gear so the rings centre and lock in. Rest the shaft on its nose in the press and press the hub down with a length of 40 NB pipe. Two sets of slots must line up: inner ring projections into the hub's counterbore, outer ring slots onto the keys. Go slowly, watching them, until the hub is home.",
+  "brief": [
+   "Inner ring projections into hub slots, outer ring slots on the keys",
+   "Press slowly with a pipe on the hub centre",
+   "Check it shifts into 2nd by hand"
+  ],
+  "warn": "If the rings are not aligned when the hub comes down you will crush a key or a ring. Stop and re-seat them if anything feels wrong.",
+  "manual": "Install 2nd gear and reverse gear assembly with a press; align the ring slots with the shifting keys and the inner ring projection with the clutch hub No.1 slots. Shift fork to hub sleeve clearance maximum 1.0 mm (0.039 in.).",
+  "v": 1
+ },
+ {
+  "t": 1466,
+  "end": 1544,
+  "q": 1510,
+  "num": "P2 Step 14",
+  "title": "Hub No.1 snap ring: hammer it home",
+  "detail": "Clamp the shaft lightly in the press. Axial means along the shaft; the manual asks for the ring that allows minimum axial play. Start one size thicker than the original and twist it in the groove to feel it. This ring is driven on with a screwdriver and hammer, which is why clamping helps.",
+  "brief": [
+   "One size up from the original, snug in the groove",
+   "Drive on with screwdriver and hammer"
+  ],
+  "manual": "Snap ring behind reverse gear (hub No.1), minimum axial play: A 2.30-2.35, B 2.35-2.40, C 2.40-2.45, D 2.45-2.50, E 2.50-2.55, F 2.55-2.60, G 2.60-2.65 mm. Install using a screwdriver and hammer.",
+  "v": 1
+ },
+ {
+  "t": 1544,
+  "end": 1660,
+  "q": 1554,
+  "num": "P2 Step 15",
+  "title": "Spacer, 1st gear, straight pin and thrust washer",
+  "detail": "The thin spacer goes on first, against the snap ring. 1st gear's synchro pack is the same three-piece type as 2nd, cleaned the same way; oil it and slide 1st gear with its needle roller onto the shaft. Drop the small straight pin into its hole in the shaft and fit the 1st gear thrust washer over it so the pin locks it. Oil it.",
+  "brief": [
+   "Spacer first",
+   "1st gear with rings and needle roller",
+   "Straight pin in the shaft, thrust washer locked over it"
+  ],
+  "manual": "Install the spacer, oil the needle roller bearing, assemble 1st gear with synchronizer rings and bearing. Install the 1st gear thrust washer with the straight pin aligned to it. 1st gear radial clearance 0.020-0.073 mm, max 0.160 mm.",
+  "v": 1
+ },
+ {
+  "t": 1660,
+  "end": 1713,
+  "num": "P2 Step 16",
+  "title": "Press on the output shaft centre bearing",
+  "detail": "Mounting paste on the seat. The bearing's outer-race snap ring groove must face the back of the box. Press it down with the pipe on the inner race; the presenter needed an extension to reach.",
+  "brief": [
+   "Snap ring groove toward the rear",
+   "Press on the inner race"
+  ],
+  "manual": "Drive in the centre bearing with SST 09316-60011 (09316-00011, 09316-00071) and a hammer, with the outer race snap ring groove toward the rear.",
+  "v": 1
+ },
+ {
+  "t": 1713,
+  "end": 1796,
+  "q": 1746,
+  "num": "P2 Step 17",
+  "title": "Check 1st and 2nd gear thrust clearance",
+  "detail": "Clamp the shaft and feeler gauge each gear. 2nd goes between the gear and hub No.1; 1st is fiddly, between the gear and the thrust washer. The video gets about 0.13 to 0.15 mm on 2nd and about 0.23 mm on 1st.",
+  "brief": [
+   "2nd: 0.10 to 0.25 mm",
+   "1st: 0.20 to 0.45 mm"
+  ],
+  "adapt": "The video quotes a lower limit of 0.1 mm for both gears. The manual's lower limit for 1st is 0.20 mm (the video's 0.23 mm still passes). If 1st is under 0.20 mm, something is stacked wrong or a wrong-thickness part is fitted.",
+  "manual": "1st gear thrust clearance standard 0.20-0.45 mm (0.0078-0.0177 in.), max 0.50 mm. 2nd and 3rd standard 0.10-0.25 mm, max 0.30 mm.",
+  "v": 1
+ },
+ {
+  "t": 1796,
+  "end": 1858,
+  "q": 1804,
+  "num": "P2 Step 18",
+  "title": "Press 5th gear onto the output shaft",
+  "detail": "The cleaned 5th gear is a fairly light press fit here; press it down to its seat. The presenter notes the rear bearing in all three of his boxes was hard to get off, so he advises against swapping 5th gears with the box in the car.",
+  "brief": [
+   "Press 5th gear to its seat"
+  ],
+  "adapt": "The Dyna 5th gear talk is about an aftermarket ratio change for Hiluxes. Your 105 keeps its own 5th gear.",
+  "manual": "Install 5th gear using SST 09316-60011 (09316-00031) and a press.",
+  "v": 1
+ },
+ {
+  "t": 1858,
+  "end": 1942,
+  "num": "P2 Step 19",
+  "title": "Spacer and the new rear bearing",
+  "detail": "Spacer on against 5th gear. The presenter's R151F had 0.6 to 0.7 mm of play at the rear bearing snap ring when stripped, which he suspects helped smash 3rd gear, so the bearing is new and the ring will be reselected. Mounting paste on the seat, turn the shaft over, rest the bearing on the press plate and press the shaft down into it.",
+  "brief": [
+   "Spacer, then new rear bearing",
+   "Rest the bearing on the plate, press the shaft into it"
+  ],
+  "warn": "Play at the rear bearing lets the whole shaft walk. Do not reuse the old snap ring without checking the play.",
+  "manual": "Drive in a new rear bearing with SST 09316-60011 (09316-00011, 09316-00071) and a hammer. Removal is with SST 09950-40011.",
+  "v": 1
+ },
+ {
+  "t": 1942,
+  "end": 1990,
+  "q": 1959,
+  "num": "P2 Step 20",
+  "title": "Select the rear bearing snap ring",
+  "detail": "Try rings from the thickest down: one too tight to enter, the next will not seat, the next just fits. The video ends up one size thicker than the original ring. That completes the main shaft.",
+  "brief": [
+   "Thickest ring that just fits the groove",
+   "Expect one size up from the old ring"
+  ],
+  "manual": "Output shaft rear bearing snap ring, minimum axial play, 17 sizes: A 2.65-2.70 mm rising in 0.05 mm steps to S 3.45-3.50 mm (marks A to S, no I or O).",
+  "v": 1
+ },
+ {
+  "t": 1990,
+  "end": 2050,
+  "q": 2001,
+  "num": "P2 Step 21",
+  "title": "Main shaft into the intermediate plate",
+  "detail": "Bearing compound inside the plate's centre bore. The shaft is heavy now; lower it so the centre bearing enters the plate squarely, then fit the centre bearing snap ring with snap ring pliers. It is a light ring. Rotate it in its groove to confirm it is home.",
+  "brief": [
+   "Centre bearing squarely into the plate",
+   "Snap ring on, rotate to check"
+  ],
+  "manual": "Output shaft centre bearing snap ring: fit with a snap ring expander. The manual installs output shaft, counter gear and input shaft into the plate as one unit; doing them one at a time as the video does gives the same result.",
+  "v": 1
+ },
+ {
+  "t": 2050,
+  "end": 2120,
+  "q": 2063,
+  "num": "P2 Step 22",
+  "title": "Input shaft onto the main shaft nose",
+  "detail": "Oil the needle roller bearing and sit it inside the input shaft, then the 4th synchro ring. Slide the input shaft onto the nose of the main shaft and turn it until the ring drops into the keys and locks into place.",
+  "brief": [
+   "Oiled needle roller inside the input shaft",
+   "Synchro ring on, rotate until it locks in"
+  ],
+  "manual": "The input shaft is fitted to the output shaft with its needle roller bearing; coat all sliding and rotating surfaces with gear oil.",
+  "v": 1
+ },
+ {
+  "t": 2120,
+  "end": 2168,
+  "q": 2130,
+  "num": "P2 Step 23",
+  "title": "Check every gear engages by hand",
+  "detail": "In neutral, push each sleeve across: 4th, 3rd, 2nd, 1st. Each should lock the gear to the shaft and click back. Then run more oil down into the synchros.",
+  "brief": [
+   "Shift 4th, 3rd, 2nd, 1st by hand",
+   "Oil the synchros"
+  ],
+  "v": 1
+ },
+ {
+  "t": 2168,
+  "end": 2231,
+  "q": 2180,
+  "num": "P2 Step 24",
+  "title": "Counter gear into the plate with its new rear bearing",
+  "detail": "Bearing compound in the counter bore of the plate, oil through the new rear bearing as the manual says, feed the counter gear in from the front and push the bearing on from the back. The new bearing came with its locating snap ring already fitted, so leave it on; it stops the bearing where it belongs.",
+  "brief": [
+   "Counter gear in from the front",
+   "Rear bearing pushed on from the back, snap ring on it"
+  ],
+  "manual": "Counter rear bearing is removed from the plate with SST 09950-60010 (09951-00620), 09950-70010 (09951-07150) after taking off its snap ring with snap ring pliers; refit in reverse.",
+  "v": 1
+ },
+ {
+  "t": 2231,
+  "end": 2275,
+  "q": 2251,
+  "num": "P2 Step 25",
+  "title": "Reverse shift arm bracket: 18 N·m",
+  "detail": "The presenter uses a magnet to lift the interlock so the reverse shift arm can go back in, because he removed it after the shafts. Fit the bracket with its two bolts. The manual says 18 N·m; the video chooses 25 N·m because 18 feels loose.",
+  "brief": [
+   "Bracket on, two bolts",
+   "Torque 18 N·m, not 25"
+  ],
+  "warn": "Do not copy the video's 25 N·m. Toyota's figure for these bolts is 18 N·m (185 kgf·cm, 13 ft·lbf); overtightening gains nothing and risks the threads.",
+  "manual": "Reverse shift arm bracket, 2 bolts: 18 N·m (185 kgf·cm, 13 ft·lbf).",
+  "v": 1
+ },
+ {
+  "t": 2275,
+  "end": 2305,
+  "num": "P2 Step 26",
+  "title": "Reverse shift arm and the interlock pin",
+  "detail": "Slip the arm under the bracket pivot so it is captured, then slide the shaft through. What the video first calls a detent ball is the interlock pin. Once it is in, twist the shaft so it holds the pin, then the magnet comes out without dragging the pin with it.",
+  "brief": [
+   "Arm on the bracket pivot",
+   "Twist the shaft to trap the interlock before removing the magnet"
+  ],
+  "manual": "Align the reverse shift arm with the pivot of the reverse shift arm bracket; the arm and reverse shift fork are joined by an E-ring.",
+  "v": 1
+ },
+ {
+  "t": 2305,
+  "end": 2333,
+  "q": 2316,
+  "num": "P2 Step 27",
+  "title": "Reverse idler gear and shaft",
+  "detail": "Sit the idler gear in the reverse shift arm and slide its shaft in from the rear, through the gear and into the plate.",
+  "brief": [
+   "Idler in the shift arm, shaft in from the rear"
+  ],
+  "manual": "Align the reverse shift arm with the reverse idler gear shaft. Idler radial clearance 0.040-0.082 mm, max 0.130 mm; idler to shift arm clearance 0.05-0.35 mm, max 0.50 mm.",
+  "v": 1
+ },
+ {
+  "t": 2333,
+  "end": 2364,
+  "num": "P2 Step 28",
+  "title": "Rear bearing retainer: 18 N·m",
+  "detail": "The retainer (the video's backing plate) sits over the counter rear bearing and its tab locks into the groove in the reverse idler shaft. Four bolts; the manual says 18 N·m, the video goes to twenty odd.",
+  "brief": [
+   "Tab into the idler shaft groove",
+   "4 bolts, 18 N·m"
+  ],
+  "warn": "Use 18 N·m as the manual states; the video overtightens again.",
+  "manual": "Rear bearing retainer, 4 bolts: 18 N·m (185 kgf·cm, 13 ft·lbf). Align the retainer to the reverse idler gear shaft groove.",
+  "v": 1
+ },
+ {
+  "t": 2364,
+  "end": 2428,
+  "q": 2372,
+  "num": "P2 Step 29",
+  "title": "Counter 5th gear: pin, thrust washer, split needle roller",
+  "detail": "Drop the straight pin into the counter shaft and fit the thrust washer over it. The needle roller bearing here is a split cage; fit both halves, oil, and slide counter 5th gear on. The presenter had to lift the top half of the cage because it caught on a lip. It will not go on unless everything is seated.",
+  "brief": [
+   "Pin, thrust washer, split needle roller",
+   "5th gear on; stop if it catches"
+  ],
+  "manual": "Counter 5th gear radial clearance standard 0.015-0.068 mm (0.0006-0.0027 in.), maximum 0.160 mm.",
+  "v": 1
+ },
+ {
+  "t": 2428,
+  "end": 2511,
+  "num": "P2 Step 30",
+  "title": "5th synchro ring, then hub sleeve No.3 and spline piece",
+  "detail": "The presenter forgot the ring. It has longer keyways that must line up, and its thicker edge, the inward-facing flange, goes toward the back. Oil it. Then the 5th/reverse hub assembly goes on with its three holes over the ring's three tangs; the video gets it first time by hand.",
+  "brief": [
+   "Ring: long keyways aligned, flange to the rear",
+   "Hub No.3: three holes over three tangs"
+  ],
+  "warn": "The manual drives gear spline piece No.5 on with SST 09316-60011 and a hammer while a 1.3 to 2.4 kg hammer is held against the front of the counter gear to take the blows. Do not hammer with the counter gear unsupported; the shock goes into the new bearings.",
+  "adapt": "The video does not show selecting or fitting the snap ring in front of the spline piece. The manual's table is below; pick the ring for minimum axial play, as for the others.",
+  "manual": "Gear spline piece No.5: drive in with SST 09316-60011 (09316-00011), synchronizer ring slots aligned with the shifting keys, supporting the counter gear in front. Snap ring: A 2.80-2.85, B 2.85-2.90, C 2.90-2.95, D 2.95-3.00, E 3.00-3.05, F 3.05-3.10, G 3.10-3.15 mm.",
+  "v": 1
+ },
+ {
+  "t": 2511,
+  "end": 2542,
+  "num": "P2 Step 31",
+  "title": "Measure counter 5th gear thrust clearance",
+  "detail": "The video eyeballs this at about 0.15 mm and does not measure it. Measure it with a feeler gauge between counter 5th gear and the thrust washer.",
+  "brief": [
+   "Feeler gauge it: 0.10 to 0.35 mm"
+  ],
+  "warn": "Do not skip this check as the video does. It is quick and the gauges are already on the bench.",
+  "manual": "Counter 5th gear thrust clearance: standard 0.10-0.35 mm (0.0039-0.0138 in.), maximum 0.40 mm (0.0157 in.).",
+  "v": 1
+ },
+ {
+  "t": 2542,
+  "end": 2621,
+  "q": 2553,
+  "num": "P2 Step 32",
+  "title": "Shift forks: the reverse fork ball and shaft No.3",
+  "detail": "Drop the ball into the slot in the reverse shift fork. Fit the 5th/reverse fork (No.3) and feed its shaft in; the interlock pin in the plate sits right on top of this shaft, so make sure it is in. Twist the shaft in with its detent notches facing the detent spring, then tap the slotted spring pin through fork No.3.",
+  "brief": [
+   "Ball in the reverse fork",
+   "Interlock pin in place before the shaft goes through",
+   "Detent notches toward the spring; roll pin in"
+  ],
+  "warn": "The manual warns the reverse fork ball springs out when shaft No.4 is pulled; it will do the same on assembly if the spring is loaded and the shaft is not covering it. Keep a thumb on it.",
+  "manual": "Shift fork No.3 is pinned with a slotted spring pin (pin punch and hammer). Shift fork shaft No.4 carries the reverse shift fork's ball and spring. Shift fork to hub sleeve clearance max 1.0 mm.",
+  "v": 1
+ },
+ {
+  "t": 2621,
+  "end": 2679,
+  "num": "P2 Step 33",
+  "title": "Shafts No.1 and No.2 with their interlock pins",
+  "detail": "Drop the next interlock pin in, feed the first shaft through its fork and the plate; the small pill-shaped pin goes in as the shaft comes through. Drop the big interlock in, rotate the shaft until it falls into place, then send the last shaft through.",
+  "brief": [
+   "Interlock pin between each pair of shafts",
+   "Rotate the shaft until the pin seats"
+  ],
+  "adapt": "The video does not show the shift fork set bolts. The manual has two, on forks No.1 and No.2, at 20 N·m.",
+  "manual": "Shift fork set bolts (forks No.1 and No.2): 20 N·m (200 kgf·cm, 14 ft·lbf). Shift fork No.2 sits in the hub sleeve No.2 groove; shift fork No.1 in the reverse gear (1st/2nd sleeve) groove. Interlock pins are placed with a magnetic finger.",
+  "v": 1
+ },
+ {
+  "t": 2679,
+  "end": 2728,
+  "num": "P2 Step 34",
+  "title": "Locking balls, springs, sealed plugs and the shaft snap rings",
+  "detail": "Drop the locking balls and springs into the side holes, put sealant on the straight screw plugs and fit them, including the top one. Then fit the snap rings to each shift fork shaft.",
+  "brief": [
+   "Balls and springs in, plugs sealed",
+   "Snap ring on each fork shaft"
+  ],
+  "manual": "Straight screw plugs for the locking balls (4 plugs, 3 springs and balls): sealant 08833-00080, Three Bond 1344, Loctite 242 or equivalent; 19 N·m (190 kgf·cm, 14 ft·lbf). The 4 shift fork shaft snap rings are tapped on with 2 screwdrivers and a hammer.",
+  "v": 1
+ },
+ {
+  "t": 2728,
+  "end": 2865,
+  "num": "P2 Step 35",
+  "title": "Problem: the R151F 5th selector will hit the Hilux case",
+  "detail": "In 5th, the selector sits very close to the rear bearing and the Hilux case will not clear it. The R151F counter 5th set is 10 to 12 mm longer than the R150F one, so the presenter will strip it again and fit the Surf's 5th gear. His advice: photograph everything on teardown, because the manual may not match a mixed box.",
+  "brief": [
+   "Mock up the case before sealing anything",
+   "Keep teardown photos handy"
+  ],
+  "adapt": "Hybrid only. Your 105's counter 5th gear, hub sleeve No.3, forks and transfer adaptor are all R151F and are what the RM616E manual describes; keep them together and this clash cannot happen. Still dry-fit the case before FIPG. The case, front bearing retainer and transfer adaptor are not in this video; the manual's FIPG rules and torques are below.",
+  "manual": "Case to intermediate plate FIPG 08826-00090 (Three Bond 1281), approx. 1 mm bead, assemble within 10 minutes; align each bearing outer race, fork shaft end and reverse idler shaft end with the case holes. Front bearing retainer 8 bolts 17 N·m with sealant 08833-00080. Transfer adaptor 10 bolts 37 N·m. Oil: 2.2 L of API GL-4 or GL-5, SAE 75W-90.",
+  "v": 1
+ },
+ {
+  "t": 0,
+  "end": 105,
+  "num": "Part A",
+  "title": "Where part 3 picks up: the 5th gear clash",
+  "detail": "The box is back together as far as the shafts on the intermediate plate. With 5th engaged, the 5th gear hub sleeve sits very close to the rear bearing boss inside the extension housing (the manual's transfer adaptor). He has tried mixing R150 and R151 parts and settled on building it as the R151 from the LandCruiser, then relieving the housing.",
+  "brief": [
+   "Check 5th gear hub sleeve clearance to the rear bearing boss before closing the case",
+   "Decide whether the housing needs relieving before any sealant goes on"
+  ],
+  "adapt": "Hybrid only. Your standard R151F keeps its own LandCruiser 105 transfer adaptor. At 6:07 the video shows that this housing already has the relief cast into the bearing seat, so on your box there is nothing to measure or machine here. Check the clearance anyway, by eye, with 5th engaged.",
+  "v": 2,
+  "chapter": "Part 3 · Case, rails and adaptor"
+ },
+ {
+  "t": 105,
+  "end": 173,
+  "num": "P3 Step 1",
+  "title": "Why R150 and R151 parts do not mix",
+  "detail": "He lays the counter gears side by side. The R150 (Surf) counter gear has a threaded rear end and a different spline and bearing seat diameter where 5th gear sits; the R151 counter gear is different again. The reverse gears have a different offset and the reverse shift levers differ, one having a small pivot. Mixing them did not work.",
+  "brief": [
+   "Keep the counter gear, reverse idler and reverse shift arm from the same box",
+   "Do not swap counter gears between R150 and R151"
+  ],
+  "adapt": "Hybrid only. A standard R151F from a 105 has matched parts, so none of this applies, provided nothing was mixed in from another box during the teardown. If any part was bought second-hand, compare it against the one that came out before fitting.",
+  "v": 2
+ },
+ {
+  "t": 173,
+  "end": 266,
+  "q": 198,
+  "num": "P3 Step 2",
+  "title": "Check every gear engages before the case goes on",
+  "detail": "With the shafts still open on the intermediate plate, he moves each hub sleeve through 5th, reverse, 1st, 2nd, 3rd and 4th and turns the input shaft, watching how many turns the output shaft makes. The sleeves are stiff to push over the detents, so he taps them with a mallet.",
+  "brief": [
+   "Select each gear in turn and turn the input shaft by hand",
+   "Confirm the output shaft turns slower in 1st and faster in each higher gear",
+   "Use a soft mallet, light taps, if a sleeve will not move over its detent"
+  ],
+  "warn": "Tap only the hub sleeves, never the synchro rings or gear teeth. If a sleeve needs more than a light tap, something is misaligned; stop and look rather than hit harder.",
+  "v": 2
+ },
+ {
+  "t": 266,
+  "end": 367,
+  "q": 303,
+  "num": "P3 Step 3",
+  "title": "Measure how deep the bearing boss must be relieved",
+  "detail": "He lays a straight edge across the housing mounting face and drops vernier calipers to the boss, then measures from the intermediate plate face to the 5th gear hub and subtracts rule thickness and bearing width (17 mm). His own figures come out around 73.8 mm against 74.1 mm: a couple of millimetres of relief needed.",
+  "brief": [
+   "Straight edge across the mounting face, verniers down to the boss",
+   "Compare with the distance from the plate face to the 5th gear hub",
+   "Subtract rule thickness and bearing width before comparing"
+  ],
+  "adapt": "Hybrid only. These are the video's measurements of a Surf R150 extension housing being adapted to an R151 gear set. On your 105 transfer adaptor the relief is already there, so skip this step. The numbers are his, not manual figures.",
+  "v": 2
+ },
+ {
+  "t": 367,
+  "end": 445,
+  "q": 404,
+  "num": "P3 Step 4",
+  "title": "Check room for the 5th gear hub sleeve inside the housing",
+  "detail": "He compares the 105 R151 transfer adaptor with the one he is using. On the 105 housing Toyota has already cut the relief out of the bearing seat. He measures about 100 mm from the housing wall to the bearing seat, the same as the 5th gear shift collar diameter, and marks the height with a permanent marker.",
+  "brief": [
+   "Compare your housing with the one the gear set came from",
+   "Mark the height the hub sleeve will sit at inside the housing"
+  ],
+  "adapt": "This is the clearest shot of the difference. The LandCruiser 105 transfer adaptor he holds up is what your standard R151F has; its bearing seat is already relieved for the 5th gear hub sleeve. Nothing to do on your box.",
+  "v": 2
+ },
+ {
+  "t": 445,
+  "end": 495,
+  "q": 457,
+  "num": "P3 Step 5",
+  "title": "Mill the relief with a fly cutter",
+  "detail": "On the mill he centres a fly cutter set to the gear radius, locks the housing, takes a light skim to see where it cuts, then moves the bed side to side to open the relief while keeping as much wall around the bearing bore as possible.",
+  "brief": [
+   "Light skim first, then widen the relief",
+   "Keep maximum wall thickness around the bearing bore"
+  ],
+  "warn": "The wall around the rear bearing bore carries the output shaft load. Take the minimum needed and wash every chip out of the housing afterwards; alloy swarf left inside will end up in the bearings.",
+  "adapt": "Hybrid only. Do not machine a standard 105 transfer adaptor; it already clears.",
+  "v": 2
+ },
+ {
+  "t": 495,
+  "end": 550,
+  "num": "P3 Step 6",
+  "title": "New rear seal in, then the test fit finds the bearing problem",
+  "detail": "He fits a new oil seal into the extension housing and trial-fits the housing to check clearances. The rear output shaft bearing is not sitting in its seat: the old R150 bearing from the housing he is using is noticeably bigger than the R151 bearing on the shaft. He decides to pull the bearing with a three-jaw puller.",
+  "brief": [
+   "Fit a new transfer adaptor oil seal",
+   "Trial-fit the housing dry before any sealant",
+   "Check the rear bearing seats fully in its bore"
+  ],
+  "adapt": "On a standard R151F the rear bearing, spacer and housing are matched, so the bearing should drop into its seat. If it does not, stop and find out why rather than adapt anything.",
+  "manual": "Transfer adaptor oil seal: pry out with a screwdriver, drive in a new seal with SST 09950-60010 (09951-00570) and 09950-70010 (09951-07150) to a depth of 1.5 +/- 0.3 mm (0.059 +/- 0.012 in). Apply MP grease to the seal lip before the transfer goes back on.",
+  "v": 2
+ },
+ {
+  "t": 550,
+  "end": 638,
+  "num": "P3 Step 7",
+  "title": "Pull the rear bearing and size up the mismatch",
+  "detail": "The bearing comes off easily thanks to the mounting compound he used earlier. The R150 bearing is about 3 mm wider and larger in diameter. Fitting it would push the spacer in and leave almost no room for the snap ring, so he decides to turn an adapter ring to carry the R151 bearing in the R150 housing.",
+  "brief": [
+   "Pull the rear bearing with a three-jaw puller",
+   "Compare width and diameter against the housing bore"
+  ],
+  "warn": "A jaw puller on the outer race loads the bearing through its balls. The manual marks the output shaft rear bearing non-reusable; if yours has been pulled this way, fit a new one.",
+  "adapt": "Hybrid only. On your 105 box no adapter ring is needed. What does matter is the manual's rear bearing snap ring: choose the thickness that gives the least axial play.",
+  "manual": "Output shaft rear bearing: remove with SST 09950-40011, drive in a new bearing with SST 09316-60011 (09316-00011, 09316-00071). Rear bearing snap ring marks A to S, 2.65 to 3.50 mm, select for minimum axial play. Counter 5th gear thrust clearance: standard 0.10 to 0.35 mm, maximum 0.40 mm.",
+  "v": 2
+ },
+ {
+  "t": 638,
+  "end": 789,
+  "q": 667,
+  "num": "P3 Step 8",
+  "title": "Turn an adapter ring on the lathe",
+  "detail": "From a piece of 90 mm bar he turns the outside down to about 70 mm to fit the housing bore and bores the inside to take the R151 bearing. He leaves the outside a touch tight so the ring stays in the housing while the bearing can slip in and out.",
+  "brief": [
+   "Outside diameter to the housing bore, slightly tight",
+   "Inside diameter to the bearing, a slip fit"
+  ],
+  "adapt": "Hybrid only. A standard R151F does not need this. If anything, use this time to check the rear bearing and snap ring groove on your shaft are clean and undamaged.",
+  "v": 2
+ },
+ {
+  "t": 789,
+  "end": 895,
+  "num": "P3 Step 9",
+  "title": "Test the ring in the housing and the bearing in the ring",
+  "detail": "The bearing fits the ring nicely and the ring sits just over tight in the housing so it stays put. He plans a little retaining compound so it cannot spin. A final test fit of the housing shows everything working.",
+  "brief": [
+   "Ring stays in the housing, bearing slides in the ring",
+   "Retaining compound on the ring so it cannot turn"
+  ],
+  "adapt": "Hybrid only; nothing to do here on a standard box.",
+  "v": 2
+ },
+ {
+  "t": 895,
+  "end": 945,
+  "num": "P3 Step 10",
+  "title": "What was removed from the housing",
+  "detail": "Before the housing goes on for good he shows the finished reliefs: a deep cut to clear the 5th gear synchro hub, about 8 to 9 mm deep, and a shallower cut of about 2.5 mm to clear the shift fork, which sits prouder on this gear set. The bearing now slides on and seats properly.",
+  "brief": [
+   "Confirm the hub sleeve and shift fork both clear the housing",
+   "Confirm the rear bearing seats fully"
+  ],
+  "adapt": "Hybrid only. The 105 housing is already open where the shift fork runs (he shows this again at 23:03). On your box just confirm by eye that the 5th/reverse shift fork and hub sleeve clear the housing with the gear engaged.",
+  "v": 2
+ },
+ {
+  "t": 945,
+  "end": 1023,
+  "q": 985,
+  "num": "P3 Step 11",
+  "title": "Seal and fit the transfer adaptor",
+  "detail": "He fits the small oil squirter that feeds the counter shaft, checks the shift pin has been pulled out through the threaded boss at the back (needed to assemble the shift lever shaft), cleans both faces and lays a thin bead of Loctite 518 anaerobic sealant. The housing is thoroughly cleaned of swarf before it goes on.",
+  "brief": [
+   "Oil squirter in, shift lever pin out",
+   "Clean both faces, thin sealant bead, housing on"
+  ],
+  "warn": "The manual allows 10 minutes between applying FIPG and assembling the parts. The adaptor bolts in this video are not tightened until after the front case goes on (20:31). On your box, fit the front case first (see Step 13) so the adaptor can be sealed and bolted in one go.",
+  "adapt": "The manual's order is the reverse of this video: transmission case onto the intermediate plate, the two front snap rings, front bearing retainer, then the transfer adaptor last. Follow the manual order on a standard box.",
+  "manual": "Transfer adaptor face: FIPG Part No. 08826-00090, Three Bond 1281 or equivalent, bead approx. 1 mm wide, parts assembled within 10 minutes. Remove old FIPG with a razor blade and gasket scraper, clean both faces with a non-residue solvent. Transfer adaptor bolts, 10 off: 37 N.m (380 kgf.cm, 27 ft.lbf).",
+  "v": 2
+ },
+ {
+  "t": 1023,
+  "end": 1066,
+  "num": "P3 Step 12",
+  "title": "Oil receiver in and the bolts on the plate face",
+  "detail": "With the box stood on its end he fits the oil receiver (he calls it a windage tray) after checking it for debris, puts anaerobic sealant on its small M6 bolts and torques them to about 15 N.m. Two lower bolts he torques to 25 N.m, saying he thinks the figure is 20. He paint-marks each bolt as it is done.",
+  "brief": [
+   "Check the tray is clean, fit it, mark each bolt as torqued",
+   "Use the manual figure, not the rounded-up one"
+  ],
+  "adapt": "The manual text here does not give a clear torque for the oil receiver bolts, so treat the video's 15 N.m on M6 as his figure. The lower bolts are most likely the shift fork set bolts (No.1 and No.2); the manual gives 20 N.m, so do not go to 25 as the video does.",
+  "manual": "Shift fork set bolts, 2 off: 20 N.m (200 kgf.cm, 14 ft.lbf). Rear bearing retainer bolts, 4 off: 18 N.m (185 kgf.cm, 13 ft.lbf). Reverse shift arm bracket bolts, 2 off: 18 N.m (185 kgf.cm, 13 ft.lbf).",
+  "v": 2
+ },
+ {
+  "t": 1066,
+  "end": 1114,
+  "num": "P3 Step 13",
+  "title": "Front case: check it and plan the snap rings",
+  "detail": "He inspects the front transmission case and finds it identical to the 105 LandCruiser one. His worry is that with the rear half already bolted up he may not be able to pull the input shaft up far enough to get its bearing snap ring on, and may have to take the back off again.",
+  "brief": [
+   "Compare the front case against the 105 one if you have a spare",
+   "Make sure the shafts can still move forward for the snap rings"
+  ],
+  "adapt": "This is why the manual fits the transfer adaptor last. On your standard box put the front case on first, with the adaptor still off, so the input shaft and counter gear can be pushed forward to seat their outer-race snap rings, then the front bearing retainer, then the adaptor.",
+  "manual": "Case to intermediate plate: FIPG Part No. 08826-00090, Three Bond 1281 or equivalent. On reassembly, align each bearing outer race, each fork shaft end and the reverse idler gear shaft end with the case installation holes.",
+  "v": 2
+ },
+ {
+  "t": 1114,
+  "end": 1158,
+  "num": "P3 Step 14",
+  "title": "Lower the front case onto the intermediate plate",
+  "detail": "He clocks the case slightly so the reverse shaft retainer clears the front of the counter gear, then straightens it. He feels around until the selector fork shafts drop into their holes in the case and the bearings line up, then it seats.",
+  "brief": [
+   "Clock the case to clear the counter gear, then straighten",
+   "Feel the fork shafts and both bearings enter their holes",
+   "Case must seat without force"
+  ],
+  "warn": "If the case stops short, lift it and look. A fork shaft or the reverse idler shaft end sitting on the face will crack an alloy case if it is pulled down with the bolts.",
+  "manual": "Align each bearing outer race, each fork shaft end and the reverse idler gear shaft end with the case installation holes. The manual separates the case with a brass bar and hammer, so a soft tap is acceptable to seat it.",
+  "v": 2
+ },
+ {
+  "t": 1158,
+  "end": 1212,
+  "num": "P3 Step 15",
+  "title": "Fit the input shaft bearing snap ring",
+  "detail": "The counter gear front bearing snap ring is already in. He cannot lift the input shaft enough by hand, so he bends a hook from a piece of steel bar, pulls the shaft forward and seats the snap ring in the outer race groove. Everything then rotates freely.",
+  "brief": [
+   "Pull the input shaft forward until the outer race groove clears the case",
+   "Seat the snap ring fully all round",
+   "Turn the input shaft and check it spins freely"
+  ],
+  "adapt": "With the adaptor off (manual order) the shaft can be pushed forward from the back by hand; no hook needed. The manual fits these two snap rings with a snap ring expander.",
+  "manual": "Bearing snap rings: 2 off (input shaft bearing and counter gear front bearing), fitted with a snap ring expander after the case is on. If the input shaft bearing itself was replaced: snap ring marks A to G, 2.10 to 2.45 mm, select for minimum axial play.",
+  "v": 2
+ },
+ {
+  "t": 1212,
+  "end": 1255,
+  "q": 1226,
+  "num": "P3 Step 16",
+  "title": "Torque the case bolts",
+  "detail": "He runs the long bolts through the transfer adaptor and intermediate plate into the case, says the figure is 37 N.m and torques them to about 40. Then he moves on to the shift lever.",
+  "brief": [
+   "All bolts in by hand first, then torque in a cross pattern",
+   "Manual figure is 37 N.m, not 40"
+  ],
+  "adapt": "The manual gives 37 N.m (380 kgf.cm, 27 ft.lbf) for these 10 transfer adaptor bolts; the video rounds up to 40. Use 37 on an alloy housing.",
+  "manual": "Transfer adaptor bolts, 10 off: 37 N.m (380 kgf.cm, 27 ft.lbf). Clutch housing bolts, 9 off: 36 N.m (370 kgf.cm, 27 ft.lbf).",
+  "v": 2
+ },
+ {
+  "t": 1255,
+  "end": 1334,
+  "q": 1269,
+  "num": "P3 Step 17",
+  "title": "Fit the shift lever shaft, and another R150/R151 difference",
+  "detail": "The shift lever shaft goes in clean, threaded end to the back, with its tang dropping between the shift fork heads. His R150 shaft is wider than the R151 one, so he swaps to the R151 shaft, which is within 0.3 mm on diameter but uses a roll pin instead of a bolt to fix the lever.",
+  "brief": [
+   "Threaded section to the rear",
+   "Tang must drop into the cluster of shift fork heads"
+  ],
+  "adapt": "Hybrid only. On a standard R151F use the shift lever shaft and shift lever housing that came out of the 105 as a pair. The manual fixes the shaft in the housing with a slotted spring pin, driven in with a pin punch, then covers it with the with-head straight screw plug.",
+  "manual": "With-head straight screw plug: 37 N.m (380 kgf.cm, 27 ft.lbf). Slotted spring pin through the shift lever housing and shift lever shaft, driven in with a pin punch and hammer.",
+  "v": 2
+ },
+ {
+  "t": 1334,
+  "end": 1462,
+  "num": "P3 Step 18",
+  "title": "Grind the shift lever to suit (hybrid only)",
+  "detail": "Two more problems: the R150 shift lever housing is taller so the lever would not sit on its flange, and shifting was stiff where the lever kissed alloy left in the housing. He grinds the lever tang to match the R151 one, about 9.5 mm wide, radiuses the corner and takes about 1.5 mm off the bottom with a flap disc.",
+  "brief": [
+   "If the lever binds, find where it touches before grinding anything",
+   "Check tang width; too tight and it binds between the fork heads"
+  ],
+  "warn": "He grinds a hardened shift lever and admits he may have gone through the case hardening. Do not do this on a standard box; a soft tang will wear and give sloppy shifting.",
+  "adapt": "Hybrid only. The 105 housing is open where the lever swings (he shows the R151 case at 23:03), and a matched shaft and housing sit down on the flange without grinding.",
+  "v": 2
+ },
+ {
+  "t": 1462,
+  "end": 1536,
+  "q": 1484,
+  "num": "P3 Step 19",
+  "title": "Drop the shift lever in and plug the pin boss",
+  "detail": "He lowers the shift lever shaft so the tang drops into the slots of the shift fork heads, then remembers to remove the bolt he used to pull the pin out of the threaded boss. He prefers this threaded boss to the later design and keeps it, refitting the blanking plug with a little sealant.",
+  "brief": [
+   "Tang into the fork head slots",
+   "Remove the puller bolt, refit the plug with sealant"
+  ],
+  "warn": "Do not leave the pulling bolt in the boss. It is easy to forget once the lever is in and shifting.",
+  "manual": "With-head straight screw plug over the slotted spring pin: 37 N.m (380 kgf.cm, 27 ft.lbf). Thread sealant on plugs: Part No. 08833-00080, Three Bond 1344, Loctite 242 or equivalent. Locking ball plugs, 4 off: 19 N.m (190 kgf.cm, 14 ft.lbf).",
+  "v": 2
+ },
+ {
+  "t": 1536,
+  "end": 1593,
+  "num": "P3 Step 20",
+  "title": "Fit the two reverse restrict pins",
+  "detail": "The two restrict pins differ. He quotes the manual as putting the white one on the right when facing the front, but his paint marks have rubbed off so he guesses by colour and notes they are easy to swap later. He torques them to about 40 N.m.",
+  "brief": [
+   "Identify which pin is which before fitting",
+   "Torque to the manual figure"
+  ],
+  "warn": "Centre-pop or tag the restrict pins before removal; paint rubs off. If reverse is hard to find or 5th is restricted after assembly, the pins are swapped.",
+  "adapt": "The manual gives 37 N.m for the restrict pins, not 40. The extracted manual text here does not carry the white-mark note he quotes, so check your own pins' markings from the teardown rather than relying on colour.",
+  "manual": "Restrict pins, 2 off: 37 N.m (380 kgf.cm, 27 ft.lbf). If a reverse restrict pin is replaced: T40 torx screw plug 19 N.m (190 kgf.cm, 14 ft.lbf) with Three Bond 1344 / Loctite 242 on the threads, slotted spring pin driven in with a pin punch; check the pin turns and pushes smoothly by hand.",
+  "v": 2
+ },
+ {
+  "t": 1593,
+  "end": 1628,
+  "num": "P3 Step 21",
+  "title": "Bolt the shifter down and run through all gears",
+  "detail": "He bolts the control shift lever retainer down and works the lever through 1st to 5th, reverse, then back down 4th, 3rd, 2nd, 1st. Every gear selects.",
+  "brief": [
+   "Retainer and oil deflector on, 6 bolts to torque",
+   "Select every gear up and down, and reverse"
+  ],
+  "manual": "Control shift lever retainer, 6 bolts: 18 N.m (185 kgf.cm, 13 ft.lbf). The oil deflector under it is a non-reusable part. Apply MP grease to the tip of the shift lever when the lever goes back in the vehicle.",
+  "v": 2
+ },
+ {
+  "t": 1628,
+  "end": 1808,
+  "num": "P3 Step 22",
+  "title": "Wrap-up: what is still to do before it goes in",
+  "detail": "Still to fit are the front bearing retainer (the sleeve the release bearing slides on; he cannot recall the name) and the bell housing, then the box goes back in the car. He reflects that having both a donor R151 and the box that suits your car is the only sensible way to do the hybrid.",
+  "brief": [
+   "Front bearing retainer with new oil seal",
+   "Clutch housing, back-up light switch, then refit",
+   "Fill with gear oil after installation"
+  ],
+  "adapt": "For a standard R151F the remaining jobs are straightforward and all in the manual: front bearing retainer, clutch housing, transfer back onto the adaptor, oil.",
+  "manual": "Front bearing retainer, 8 bolts: 17 N.m (170 kgf.cm, 12 ft.lbf), Three Bond 1344 / Loctite 242 on the bolt threads, FIPG 08826-00090 on the face. Retainer oil seal drive-in depth 11.7 +/- 0.5 mm from the retainer end, SST 09950-60010 (09951-00510), 09950-70010 (09951-07150). Clutch housing, 9 bolts: 36 N.m (370 kgf.cm, 27 ft.lbf). Back-up light switch: 44 N.m (450 kgf.cm, 32 ft.lbf). Transfer adaptor rear mounting bolts, 6 off: 69 N.m (700 kgf.cm, 51 ft.lbf), MP grease on the adaptor seal lip. Oil: API GL-4 or GL-5, SAE 75W-90, 2.2 litres; drain and filler plugs 37 N.m (380 kgf.cm, 27 ft.lbf); level 0 to 5 mm below the filler hole.",
+  "v": 2
+ },
+ {
+  "t": null,
+  "num": "Back 1",
+  "title": "Finish what the videos leave for tomorrow",
+  "detail": "Part 3 ends before the front bearing retainer, its new oil seal, the back-up light switch and the clutch housing go on. Fit the new seal with a driver, sealant on the retainer bolt threads, the switch with its new gasket, then the clutch housing. Check the input shaft and output turn freely and every gear selects before the box leaves the bench.",
+  "brief": [
+   "New front seal, retainer on with thread sealant",
+   "Back-up light switch, new gasket",
+   "Clutch housing on; turn it through every gear"
+  ],
+  "manual": "Front bearing retainer bolts 17 N·m (170 kgf·cm, 12 ft·lbf) with thread sealant 08833-00080 (Three Bond 1344 or Loctite 242); back-up light switch 44 N·m (450, 32); clutch housing bolts 36 N·m (370, 27). Manual MT-8, MT-35, MT-36.",
+  "v": null,
+  "end": null,
+  "chapter": "After the bench: back in and filled (from the factory manual, not in the videos)"
+ },
+ {
+  "t": null,
+  "num": "Back 2",
+  "title": "Transfer back on",
+  "detail": "New adaptor-to-transfer seal if yours was disturbed, FIPG on the mating face, transfer lowered straight down onto the adaptor so the seal is not nicked, six bolts to torque.",
+  "brief": [
+   "New seal and FIPG on the face",
+   "Transfer straight down, six bolts"
+  ],
+  "manual": "Transfer bolts 69 N·m (700 kgf·cm, 51 ft·lbf). FIPG 08826-00090 (Three Bond 1281), bolts in within 10 minutes of applying it. Manual MT-2, MT-10.",
+  "v": null,
+  "end": null
+ },
+ {
+  "t": null,
+  "num": "Back 3",
+  "title": "Back into the truck: the reverse of coming out",
+  "detail": "Clutch spigot bearing and release bearing checked while the box is out. Box and transfer up on the jack as one unit, onto the engine dowels, transmission bolts, crossmember and rear mounting, starter, exhaust, stabiliser bar, release cylinder, both propeller shafts on their marks, every connector, under cover.",
+  "brief": [
+   "Up as one unit, onto the dowels, bolts in",
+   "Crossmember, mounting, starter, exhaust, stabiliser, release cylinder",
+   "Prop shafts on their marks, connectors, under cover"
+  ],
+  "warn": "Do not pull the box onto the engine with the bolts. If it will not go the last few millimetres, the input shaft is not through the clutch plate splines or the dowels are not lined up.",
+  "manual": "Installation is the reverse of removal (manual MT-7); the bolt torques are on the components page MT-2. Release cylinder bolts 12 N·m; stabiliser bar brackets 18 N·m.",
+  "v": null,
+  "end": null
+ },
+ {
+  "t": null,
+  "num": "Back 4",
+  "title": "Fill, levers back, road test",
+  "detail": "Fill through the filler plug until the oil sits level with the bottom of the hole, or no more than 5 mm below it, both plugs to torque with new gaskets. Grease the tip of the shift lever, lever in, cap pressed down and turned clockwise, boot and retainer, transfer lever, console back. Then the road test the manual asks for: every gear up and down, reverse, and the transfer through its range.",
+  "brief": [
+   "2.2 L 75W-90, level 0 to 5 mm below the filler hole, plugs 37 N·m",
+   "Lever tip greased, cap on, boot, transfer lever, console",
+   "Road test through every gear and the transfer"
+  ],
+  "manual": "Oil API GL-4 or GL-5 SAE 75W-90, 2.2 litres (2.3 US qt); level 0 to 5 mm below the filler hole; drain and filler plugs 37 N·m (380 kgf·cm, 27 ft·lbf); boot retainer bolts 6.5 N·m; transfer lever nut 12 N·m. Manual MT-3, MT-7.",
+  "v": null,
+  "end": null
+ }
+];
+const KEY = "howto-ticks-r151f-105";
+let ticks = JSON.parse(localStorage.getItem(KEY) || "[]");
+const FLAGKEY = KEY.replace("ticks", "flags");
+let flags = JSON.parse(localStorage.getItem(FLAGKEY) || "[]");
+let player, ready = false, started = false, curV = 0;
+const mmss = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+
+// part switcher under the video
+const partsEl = document.getElementById("parts");
+VIDEOS.forEach((v, i) => {
+  const b = document.createElement("button"); b.textContent = v.label + " · " + v.mins; b.id = "part-" + i;
+  b.addEventListener("click", () => cueOrPlay(i, 0)); partsEl.appendChild(b);
+});
+function showPart(i) { curV = i; VIDEOS.forEach((_, j) => document.getElementById("part-" + j).classList.toggle("on", j === i)); document.getElementById("yt-direct").href = "https://www.youtube.com/watch?v=" + VIDEOS[i].id; }
+
+// Creator credit: YouTube counts a view only when playback starts from its own play button. Until the first play, a tap cues the
+// video at that point; after that, taps load/seek and play directly. Switching part loads the other video at the step's second.
+function cueOrPlay(v, sec) {
+  if (!ready) return;
+  if (v !== curV) { showPart(v); if (started) player.loadVideoById({ videoId: VIDEOS[v].id, startSeconds: sec }); else player.cueVideoById({ videoId: VIDEOS[v].id, startSeconds: sec }); return; }
+  if (started) { player.seekTo(sec, true); player.playVideo(); } else player.cueVideoById({ videoId: VIDEOS[v].id, startSeconds: sec });
+}
+
+const stepsEl = document.getElementById("steps");
+STEPS.forEach((s, i) => {
+  if (s.chapter) { const c = document.createElement("div"); c.className = "chapter"; c.textContent = s.chapter; stepsEl.appendChild(c); }
+  const div = document.createElement("div");
+  div.className = "step" + (s.brief ? " has-brief" : ""); div.id = "step-" + i;
+  div.innerHTML = `
+    <div class="tick">✓</div>
+    <div class="step-body">
+      <div class="step-head">
+        <span class="step-num">${s.num}</span>
+        ${s.t != null ? `<span class="timestamp">▶ P${s.v + 1} ${mmss(s.t)}</span>` : `<span class="timestamp" style="background:#eee;color:#777">📝 not in clip</span>`}
+        ${s.q ? `<button class="quick-btn" title="Skip the chat — jump to the action">⚡ straight to it</button>` : ""}
+        <button class="flag-btn" title="This doesn't match what I have">🚩</button>
+      </div>
+      <div class="step-title">${s.title}</div>
+      <div class="step-detail">${s.detail || ""}</div>
+      ${s.brief ? `<ul class="step-brief">${s.brief.map(b => "<li>" + b + "</li>").join("")}</ul>` : ""}
+      ${s.warn ? `<div class="step-warn">⚠ ${s.warn}</div>` : ""}
+      ${s.adapt ? `<div class="step-adapt">🛠 Your 105's R151F: ${s.adapt}</div>` : ""}
+      ${s.manual ? `<div class="step-manual">📘 Factory manual: ${s.manual}</div>` : ""}
+      <div class="flag-note">🚩 Flagged as “doesn't match mine” — tell Peter which step and what you found, and the step gets rebuilt: corrected text, or a check against the manual. Tap the flag again to undo.</div>
+    </div>`;
+  div.querySelector(".tick").addEventListener("click", e => { e.stopPropagation(); toggle(i); });
+  div.querySelector(".flag-btn").addEventListener("click", e => { e.stopPropagation(); flags[i] = !flags[i]; localStorage.setItem(FLAGKEY, JSON.stringify(flags)); render(); });
+  const qb = div.querySelector(".quick-btn"); if (qb) qb.addEventListener("click", e => { e.stopPropagation(); cueOrPlay(s.v, s.q); });
+  div.addEventListener("click", e => {   // tap = jump to the step (switching video if needed); while it plays: left third −10 s, middle pause/play, right third +10 s
+    if (!ready || s.t == null) return;
+    const state = player.getPlayerState(), now = player.getCurrentTime();
+    const within = s.v === curV && now >= s.t && now < s.end;
+    if (!started || !within) { cueOrPlay(s.v, s.t); return; }
+    const rect = div.getBoundingClientRect(), x = (e.clientX - rect.left) / rect.width;
+    if (x < 1 / 3) { player.seekTo(Math.max(0, now - 10), true); player.playVideo(); }
+    else if (x > 2 / 3) { player.seekTo(now + 10, true); player.playVideo(); }
+    else if (state === 1) player.pauseVideo(); else player.playVideo();
+  });
+  stepsEl.appendChild(div);
+});
+
+function toggle(i) { ticks[i] = !ticks[i]; localStorage.setItem(KEY, JSON.stringify(ticks)); render(); }
+function render() {
+  let done = 0;
+  STEPS.forEach((s, i) => { const el = document.getElementById("step-" + i); el.classList.toggle("done", !!ticks[i]); el.classList.toggle("flagged", !!flags[i]); if (ticks[i]) done++; });
+  document.getElementById("bar-fill").style.width = (done / STEPS.length * 100) + "%";
+  document.getElementById("progress-label").textContent = done === STEPS.length ? "All done" : done + " of " + STEPS.length + " done";
+}
+const MODEKEY = "howto-brief";
+function applyMode() { const on = localStorage.getItem(MODEKEY) === "1"; document.body.classList.toggle("brief", on); document.getElementById("mode").classList.toggle("on", on); }
+document.getElementById("mode").addEventListener("click", () => { localStorage.setItem(MODEKEY, localStorage.getItem(MODEKEY) === "1" ? "0" : "1"); applyMode(); });
+applyMode();
+document.getElementById("printbtn").addEventListener("click", () => window.print());
+document.getElementById("reset").addEventListener("click", () => { ticks = []; localStorage.setItem(KEY, "[]"); render(); });
+
+setInterval(() => {   // highlight the step playing, in the part that is playing
+  if (!ready || player.getPlayerState() !== 1) return;
+  const t = player.getCurrentTime();
+  STEPS.forEach((s, i) => document.getElementById("step-" + i).classList.toggle("playing", s.v === curV && s.t != null && t >= s.t && t < s.end));
+}, 800);
+
+const tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
+if (location.protocol === "file:") document.getElementById("player-error").style.display = "block";
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player("player", {
+    videoId: VIDEOS[0].id,
+    playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin },
+    events: { onReady: () => { ready = true; showPart(0); }, onStateChange: e => { if (e.data === 1) started = true; }, onError: () => { document.getElementById("player-error").style.display = "block"; } }
+  });
+}
+showPart(0); render();
+</script>
+</body>
+</html>
