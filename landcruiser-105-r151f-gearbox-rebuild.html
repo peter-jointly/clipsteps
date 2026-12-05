@@ -47,6 +47,9 @@
   .step-adapt { font-size:.84rem; margin-top:6px; padding:6px 10px; background:var(--accent-soft); color:var(--accent); border-radius:8px; }
   .step-manual { font-size:.8rem; margin-top:6px; padding:5px 10px; background:#eef2f7; color:#3b4a5c; border-radius:8px; }
   .quick-btn { font-size:.72rem; font-weight:700; color:#fff; background:var(--accent); border:none; border-radius:5px; padding:2px 8px; cursor:pointer; }
+  .zones { display:none; margin-top:8px; font-size:.74rem; font-weight:700; color:var(--accent); border-top:1px dashed var(--active-border); padding-top:6px; }
+  .zones span { display:inline-block; width:33.3%; text-align:center; }
+  .step.playing .zones { display:flex; }
   .flag-btn { margin-left:auto; flex:none; background:none; border:none; cursor:pointer; font-size:.9rem; opacity:.35; padding:2px 4px; }
   .step.flagged { border-color:#d9534f; } .step.flagged .flag-btn { opacity:1; }
   .flag-note { display:none; font-size:.84rem; margin-top:6px; padding:6px 10px; background:#fdf1f1; color:#a33; border-radius:8px; } .step.flagged .flag-note { display:block; }
@@ -81,7 +84,7 @@
 
   <header class="titleblock">
     <h1>Rebuild the R151F Gearbox in a 105 Series LandCruiser (1HZ)</h1>
-    <div class="byline">Three videos from one bench: <em>Boosted &amp; Built Garage</em>, R150F/R151F teardown and assembly, parts 1 to 3 (1 h 55 min all up). Figures checked against the Toyota factory repair manual for the LandCruiser 105 (RM616E, R151F section). Tap any step to jump the right video there; while it plays, tap the left or right side to skip back or forward 10 seconds, or the middle to pause.</div>
+    <div class="byline">Three videos from one bench: <em>Boosted &amp; Built Garage</em>, R150F/R151F teardown and assembly, parts 1 to 3 (1 h 55 min all up). Figures checked against the Toyota factory repair manual for the LandCruiser 105 (RM616E, R151F section). Tap any step to jump the right video there. The step that is playing turns yellow and shows three tap zones: left side back 10 seconds, middle pause or play, right side forward 10 seconds. Tick the circle when a step is done.</div>
   </header>
 
   <div class="progress-row">
@@ -1530,6 +1533,7 @@ STEPS.forEach((s, i) => {
       ${s.warn ? `<div class="step-warn">⚠ ${s.warn}</div>` : ""}
       ${s.adapt ? `<div class="step-adapt">🛠 Your 105's R151F: ${s.adapt}</div>` : ""}
       ${s.manual ? `<div class="step-manual">📘 Factory manual: ${s.manual}</div>` : ""}
+      ${s.t != null ? `<div class="zones"><span>◀ tap here: back 10 s</span><span>tap here: pause / play</span><span>tap here: forward 10 s ▶</span></div>` : ""}
       <div class="flag-note">🚩 Flagged as “doesn't match mine” — tell Peter which step and what you found, and the step gets rebuilt: corrected text, or a check against the manual. Tap the flag again to undo.</div>
     </div>`;
   div.querySelector(".tick").addEventListener("click", e => { e.stopPropagation(); toggle(i); });
