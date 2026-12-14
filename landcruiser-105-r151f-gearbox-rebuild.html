@@ -89,7 +89,7 @@
 
   <div class="progress-row">
     <div class="bar"><div id="bar-fill"></div></div>
-    <span class="progress-label" id="progress-label">0 of 96 done</span>
+    <span class="progress-label" id="progress-label">0 of 100 done</span>
     <button class="mode-btn" id="mode" title="Bullet-point steps for when you've done this before">⚡ Short &amp; sharp</button>
     <button class="reset-btn" id="printbtn" title="Print a paper cheat sheet">🖨</button>
     <button class="reset-btn" id="reset">Reset</button>
@@ -106,13 +106,71 @@
 
   <p class="footer-note">
     Built for a friend's 2006 LandCruiser 105 wagon. Steps written from the videos' transcripts and checked against the Toyota factory manual; where the two differ, the manual's figure is shown. Your ticks are saved on this device.<br>
-    Original videos: <a href="https://www.youtube.com/watch?v=-xKS5cfKq0w" target="_blank">Part 1 · Teardown</a> · <a href="https://www.youtube.com/watch?v=sEuM4biOi0Y" target="_blank">Part 2 · Shafts and gears</a> · <a href="https://www.youtube.com/watch?v=xttNybQ5JYw" target="_blank">Part 3 · Case, rails and adaptor</a> · <a href="https://lc100e.github.io/pdf/rm/rm616e/m_mtr151f_0001.pdf" target="_blank">factory manual, R151F section</a>
+    Original videos: <a href="https://www.youtube.com/watch?v=-xKS5cfKq0w" target="_blank">Part 1 · Teardown</a> · <a href="https://www.youtube.com/watch?v=sEuM4biOi0Y" target="_blank">Part 2 · Shafts and gears</a> · <a href="https://www.youtube.com/watch?v=xttNybQ5JYw" target="_blank">Part 3 · Case, rails and adaptor</a> · <a href="https://lc100e.github.io/pdf/rm/rm616e/m_mtr151f_0001.pdf" target="_blank">factory manual, R151F section</a><br>Another good view of the same gearset, the Hilux/4Runner R150F (same internals, shorter shafts): Timmy The Toolman's <a href="https://www.youtube.com/watch?v=ISHkarHC0_w" target="_blank">rebuild part 1</a> and <a href="https://www.youtube.com/watch?v=9Bu8xMgEIK0" target="_blank">part 2</a>, 1 h 50 min, slower and more methodical on the measurements.
   </p>
 </div>
 
 <script>
 const VIDEOS = [{"id": "-xKS5cfKq0w", "label": "Part 1 · Teardown", "title": "TOYOTA R150F/R151F GEARBOX TEAR DOWN [PART 1]", "mins": "37 min"}, {"id": "sEuM4biOi0Y", "label": "Part 2 · Shafts and gears", "title": "TOYOTA R150F/R151F GEARBOX ASSEMBLY [PART 2]", "mins": "48 min"}, {"id": "xttNybQ5JYw", "label": "Part 3 · Case, rails and adaptor", "title": "TOYOTA R150F/R151F GEARBOX ASSEMBLY [PART 3]", "mins": "30 min"}];
 const STEPS = [
+ {
+  "t": null,
+  "num": "Fault 1",
+  "title": "Before the box comes out: rule out the cheap causes",
+  "detail": "A gearbox that jumps out of first is sometimes not the gearbox. Check the gearbox and engine mounts for a collapsed rubber (the box rocks under load and pulls the lever out of gear), and the shift lever's plastic seat and bushes, which wear until the lever never pushes the fork fully home. If first only pops out on hard pull or on the over-run downhill, and the lever feels vague, do these first. If the lever is firm and it still pops out, it is inside the box.",
+  "brief": [
+   "Gearbox and engine mounts: any collapsed rubber",
+   "Shift lever seat and bushes: worn = lever never fully home",
+   "Firm lever and still pops out = inside the box"
+  ],
+  "manual": "The factory manual's troubleshooting table for 'jumps out of gear' lists, in order: shift fork shaft worn, shift fork worn, gear shaft worn, synchroniser hub worn, bearing worn, locking ball spring worn. Manual MT-1.",
+  "v": null,
+  "end": null,
+  "chapter": "Your fault: first gear pops out (what it usually is, from the factory manual)"
+ },
+ {
+  "t": null,
+  "num": "Fault 2",
+  "title": "What it usually is inside: the first-gear dog teeth and hub sleeve No.1",
+  "detail": "First is held in gear by the hub sleeve No.1 (the 1st and 2nd sleeve) sitting over the dog teeth on the back of first gear. When those teeth and the sleeve's teeth wear, their chamfers round off and the load on the gear pushes the sleeve back out. On the bench, look at the dog teeth on first gear and the inside teeth of hub sleeve No.1: sharp chamfers are good, rounded, tapered or shiny-tipped teeth are the fault. Compare them with second gear's teeth on the same hub.",
+  "brief": [
+   "Hub sleeve No.1 inside teeth: rounded chamfers = the fault",
+   "First gear dog teeth: same check, compare with second's",
+   "Replace the sleeve and clutch hub together, and the gear if its teeth are gone"
+  ],
+  "warn": "A synchro ring causes a crunch going into gear, not a pop-out. Do not replace rings expecting this fault to go; replace them because they measure under the limit.",
+  "manual": "Synchroniser ring to gear spline end, minimum 0.8 mm (0.031 in): below that the ring is finished. Manual MT-25.",
+  "v": null,
+  "end": null
+ },
+ {
+  "t": null,
+  "num": "Fault 3",
+  "title": "The other three to measure while it is apart",
+  "detail": "Shift fork No.1 to hub sleeve clearance with a feeler gauge: over the limit, the fork cannot hold the sleeve home. The shift fork shaft's detent grooves and the locking ball and spring: a worn groove or a tired spring lets the rail walk back. And first gear's thrust and radial clearance on the output shaft: a loose gear rocks and pushes itself out. In Part 1 of the videos the presenter skips these because his gears were scrap; yours are the whole point.",
+  "brief": [
+   "Fork No.1 to sleeve: feeler gauge, limit below",
+   "Fork shaft detent groove, locking ball and spring",
+   "First gear thrust and radial clearance on the shaft"
+  ],
+  "manual": "Shift fork to hub sleeve clearance, maximum 1.0 mm (0.039 in): over it, replace the fork or the sleeve. First gear thrust clearance 0.20 to 0.45 mm (maximum 0.50); radial 0.020 to 0.073 mm (maximum 0.160). Output shaft runout maximum 0.06 mm. Manual MT-22 to MT-26.",
+  "v": null,
+  "end": null
+ },
+ {
+  "t": null,
+  "num": "Fault 4",
+  "title": "The parts to have on the bench before you start",
+  "detail": "For a pop-out-of-first rebuild, plan on the clutch hub and hub sleeve No.1 as a pair with new shifting keys and key springs, first gear if its dog teeth are worn, shift fork No.1 if its clearance is over the limit, all three synchro rings for first, second and third if they measure under 0.8 mm, and the bearings, seals, snap rings and gaskets the manual marks non-reusable. Order after the teardown measurements, not before, except the seal and gasket kit which you will need regardless.",
+  "brief": [
+   "Clutch hub + hub sleeve No.1 as a pair, keys and springs",
+   "First gear only if its teeth are gone",
+   "Fork No.1, rings and bearings as the measurements say"
+  ],
+  "manual": "The R151F's first, second and third use three-piece synchro rings (inner, middle, outer): order the right set. Non-reusable parts per the manual: oil seals, snap rings, lock nuts, the output shaft rear bearing, gaskets.",
+  "v": null,
+  "end": null
+ },
  {
   "t": null,
   "num": "Out 1",
